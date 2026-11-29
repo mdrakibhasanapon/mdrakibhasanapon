@@ -38,6 +38,19 @@ MD Rakib Hasan Apon is a cybersecurity practitioner and software engineer who co
 
 ---
 
+## Featured CTF Writeups
+
+- **Neural Injection & Agent Sandbox Escape (Hi Cyber Con 2026 · Agentic AI Division):**
+  - Exploited multi-layer indirect prompt injection via unsanitized web tool outputs to hijack autonomous LLM execution and exfiltrate host flags (`FLAG{4g3nt_t00l_j41lbr34k_h1cyb3rc0n26}`).
+- **JWT Key Confusion (RS256 to HS256) (Hi Cyber Con 2026 · Web Security):**
+  - Exploited asymmetric-to-symmetric key confusion vulnerability in backend JWT authorization, forging arbitrary superadmin tokens using the exposed JWKS public key (`FLAG{jwt_k3y_c0nfu510n_pwn3d_4dm1n}`).
+- **Memory Forensics & DNS Tunneling Extraction (BCS CTF 2026):**
+  - Analyzed Volatility 3 Linux memory dump to unmask process hollowing and automated extraction/reassembly of base32-encoded C2 DNS queries from packet captures (`FLAG{bcs_m3m_dnum_c2_tunne1_3xtr4ct}`).
+- **CBC Bit-Flipping & Padding Oracle Attack (Web Cryptography):**
+  - Multi-threaded Python automation weaponizing PKCS#7 padding error side-channels to recover encrypted AES-CBC session cookies and escalate user privileges (`FLAG{cbC_p4dd1n9_0r4cl3_m45t3r26}`).
+
+---
+
 ## Skills & Technologies
 
 - **Security & Tools:** Burp Suite, Nmap, Wireshark, Metasploit, Ghidra, Linux (Kali, Ubuntu, Arch), Docker, Git.
@@ -53,6 +66,7 @@ MD Rakib Hasan Apon is a cybersecurity practitioner and software engineer who co
 - [About](https://mdrakibhasanapon.vercel.app/about): Background, philosophy, interactive terminal, and journey into cybersecurity.
 - [Work & Skills](https://mdrakibhasanapon.vercel.app/work): Deep dive into core competencies — cybersecurity, CTFs, and full-stack software development.
 - [Achievements](https://mdrakibhasanapon.vercel.app/achievements): Detailed breakdown of Hi Cyber Con 2026 and BCS CTF 2026 performance with verifiable certificates.
+- [CTF Writeups](https://mdrakibhasanapon.vercel.app/writeups): In-depth exploit walkthroughs, proof-of-concept exploit scripts, and flag capture analysis.
 - [Education](https://mdrakibhasanapon.vercel.app/education): Academic background at Daffodil International University and milestones with Team NullX.
 - [Contact](https://mdrakibhasanapon.vercel.app/contact): Direct email and GitHub links to collaborate or connect.
 - [Sitemap](https://mdrakibhasanapon.vercel.app/sitemap.xml): XML sitemap listing all site URLs for crawlers and search engines.
