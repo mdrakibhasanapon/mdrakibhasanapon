@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mdrakibhasanapon.vercel.app/sitemap.xml
