@@ -308,8 +308,8 @@
       <a href="about">About</a>
       <a href="work">What I do</a>
       <a href="achievements">Achievements</a>
-      <a href="writeups">Writeups</a>
       <a href="education">Education</a>
+      <a href="writeups">Writeups</a>
       <a href="contact">Contact</a>
     </div>
     <div class="nav-r">
@@ -436,131 +436,57 @@
   </div>
 </section>
 
-<section id="writeups">
+<section id="education">
   <div class="wrap">
-    <div class="writeups-header reveal">
-      <div>
-        <p class="eyebrow">04_ctf_writeups</p>
-        <h2 class="sec-title">Flag Captures & Security Writeups.</h2>
-        <p class="sec-sub" style="margin-bottom:0">Deep dives into vulnerability discovery, exploit chains, and flag captures from competitive CTFs.</p>
+    <p class="eyebrow reveal">04_journey</p>
+    <h2 class="sec-title reveal">Education & milestones.</h2>
+    <div class="timeline" style="margin-top:40px">
+      <div class="t-item reveal">
+        <p class="t-when">Nov 2026</p>
+        <h3>2nd in Bangladesh · 14th Globally</h3>
+        <p class="where">Hi Cyber Con 2026 International CTF · Team NullX</p>
+        <p>Competed among 1,119 teams worldwide; solved 67 of 69 challenges in the Agentic AI division.</p>
       </div>
-      <div class="filter-bar" id="writeupFilters">
-        <button class="filter-btn active" data-filter="all">All (4)</button>
-        <button class="filter-btn" data-filter="ai">Agentic AI</button>
-        <button class="filter-btn" data-filter="web">Web Security</button>
-        <button class="filter-btn" data-filter="forensics">Forensics</button>
-        <button class="filter-btn" data-filter="crypto">Cryptography</button>
+      <div class="t-item reveal">
+        <p class="t-when">Sep 2026</p>
+        <h3>21st Globally (Team)</h3>
+        <p class="where">BCS CTF 2026 · Bangladesh Computer Society</p>
+        <p>48-hour cybersecurity competition held as part of BCS ICT Fest 2026.</p>
       </div>
-    </div>
-
-    <div class="writeup-grid" id="writeupGrid">
-      <!-- Card 1 -->
-      <article class="writeup-card reveal" data-category="ai">
-        <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#34d399"></span> Hi Cyber Con 2026 · AI Division</div>
-          <span class="w-diff hard">Hard</span>
-        </div>
-        <h3>Neural Injection & Agent Sandbox Escape</h3>
-        <p class="w-desc">Exploited multi-layered indirect prompt injection via unsanitized search tool outputs to hijack autonomous LLM tool calling, breaking out of restricted execution context to exfiltrate secret environment flags.</p>
-        <div class="w-chain">
-          <span>Search Output</span> &rarr; <i>Prompt Injection</i> &rarr; <span>Eval Payload</span> &rarr; <i>Flag Exfil</i>
-        </div>
-        <div class="w-footer">
-          <div class="w-tags">
-            <span class="w-tag">Agentic AI</span>
-            <span class="w-tag">Prompt Injection</span>
-            <span class="w-tag">Tool Poisoning</span>
-            <span class="w-tag">Python</span>
-          </div>
-          <button class="w-btn" onclick="openWriteup('ai-jailbreak')">
-            Read Writeup
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </article>
-
-      <!-- Card 2 -->
-      <article class="writeup-card reveal" data-category="web">
-        <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> Hi Cyber Con 2026 · Web Security</div>
-          <span class="w-diff medium">Medium</span>
-        </div>
-        <h3>JWT Key Confusion & Signature Forgery</h3>
-        <p class="w-desc">Abused cryptographic weakness where the backend authentication service verified RSA-signed JWTs using HMAC-SHA256 when forced. Extracted server's public key from JWKS endpoint and forged arbitrary admin tokens.</p>
-        <div class="w-chain">
-          <span>JWKS Public Key</span> &rarr; <i>RS256 &rarr; HS256</i> &rarr; <span>HMAC Forgery</span> &rarr; <i>Admin Takeover</i>
-        </div>
-        <div class="w-footer">
-          <div class="w-tags">
-            <span class="w-tag">Web Exploitation</span>
-            <span class="w-tag">JWT</span>
-            <span class="w-tag">Crypto Confusion</span>
-            <span class="w-tag">Burp Suite</span>
-          </div>
-          <button class="w-btn" onclick="openWriteup('jwt-confusion')">
-            Read Writeup
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </article>
-
-      <!-- Card 3 -->
-      <article class="writeup-card reveal" data-category="forensics">
-        <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#5eead4"></span> BCS CTF 2026 · 48h Fest</div>
-          <span class="w-diff hard">Hard</span>
-        </div>
-        <h3>Memory Forensics & DNS Tunneling Extraction</h3>
-        <p class="w-desc">Analyzed a Volatility 3 memory snapshot of a compromised Linux endpoint. Identified process hollowing in a forged daemon process and decrypted high-frequency base32-encoded C2 DNS queries into binary flag chunks.</p>
-        <div class="w-chain">
-          <span>vol3 Dump</span> &rarr; <i>Process Hollowing</i> &rarr; <span>PCAP Filter</span> &rarr; <i>DNS Decode</i>
-        </div>
-        <div class="w-footer">
-          <div class="w-tags">
-            <span class="w-tag">Forensics</span>
-            <span class="w-tag">Volatility 3</span>
-            <span class="w-tag">Wireshark</span>
-            <span class="w-tag">DNS Tunneling</span>
-          </div>
-          <button class="w-btn" onclick="openWriteup('dns-c2')">
-            Read Writeup
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </article>
-
-      <!-- Card 4 -->
-      <article class="writeup-card reveal" data-category="crypto">
-        <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#a78bfa"></span> Web Crypto Challenge</div>
-          <span class="w-diff medium">Medium</span>
-        </div>
-        <h3>CBC Bit-Flipping & Padding Oracle Attack</h3>
-        <p class="w-desc">Built a multi-threaded Python automation script against a custom PKCS#7 padded AES-CBC authentication cookie. Leveraged server timing and padding error responses to decrypt credentials and manipulate user role to 'admin'.</p>
-        <div class="w-chain">
-          <span>Cookie Sniff</span> &rarr; <i>Padding Oracle</i> &rarr; <span>Byte Recovery</span> &rarr; <i>Role Flip</i>
-        </div>
-        <div class="w-footer">
-          <div class="w-tags">
-            <span class="w-tag">Cryptography</span>
-            <span class="w-tag">AES-CBC</span>
-            <span class="w-tag">Oracle Attack</span>
-            <span class="w-tag">Python Script</span>
-          </div>
-          <button class="w-btn" onclick="openWriteup('padding-oracle')">
-            Read Writeup
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </article>
+      <div class="t-item reveal">
+        <p class="t-when">Present</p>
+        <h3>Elite Member, Team NullX</h3>
+        <p class="where">Competitive CTF team</p>
+        <p>Competing in national and international Capture The Flag events alongside a team that keeps pushing each other to improve.</p>
+      </div>
+      <div class="t-item reveal">
+        <p class="t-when">Present</p>
+        <h3>B.Sc. in Computer Science & Engineering</h3>
+        <p class="where">Daffodil International University</p>
+        <p>Building a strong foundation in algorithms, systems and software engineering, and applying it to security and app development outside the classroom.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="education">
+<section id="writeups">
   <div class="wrap">
-    <p class="eyebrow reveal">05_journey</p>
-    <h2 class="sec-title reveal">Education & milestones.</h2>
+    <p class="eyebrow reveal">05_ctf_writeups</p>
+    <h2 class="sec-title reveal">CTF Writeups & Analysis.</h2>
+    <p class="sec-sub reveal">Detailed breakdowns, exploit scripts, and methodology from recent Capture The Flag competitions.</p>
+
+    <div class="writeups-placeholder reveal" style="background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:56px 24px;text-align:center;margin-top:32px">
+      <div style="width:52px;height:52px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 18px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:26px;height:26px"><path d="M4 22V4M4 4h12l-2 4 2 4H4"/></svg>
+      </div>
+      <h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin-bottom:10px;color:var(--text)">Writeups Coming Soon</h3>
+      <p style="color:var(--muted);font-size:15.5px;max-width:520px;margin:0 auto;line-height:1.65">I am currently documenting and formatting my challenge solutions, exploit scripts, and flag walkthroughs from recent CTFs. They will be published here shortly.</p>
+      <div style="margin-top:24px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);display:inline-flex;align-items:center;gap:8px;background:var(--bg-2);border:1px solid var(--line);padding:8px 16px;border-radius:999px">
+        <span class="dot" style="background:var(--accent)"></span> status: compiling writeups &amp; exploits
+      </div>
+    </div>
+  </div>
+</section>
     <div class="timeline" style="margin-top:40px">
       <div class="t-item reveal">
         <p class="t-when">Nov 2026</p>
@@ -667,7 +593,7 @@
   links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
 
   // navigation & clean URL routing (without # hash)
-  const routes=['home','about','work','achievements','writeups','education','contact'];
+  const routes=['home','about','work','achievements','education','writeups','contact'];
   function getPortfolioBase(){
     return window.location.pathname.startsWith('/portfolio') ? '/portfolio' : '';
   }

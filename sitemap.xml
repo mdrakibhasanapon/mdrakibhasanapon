@@ -31,16 +31,16 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mdrakibhasanapon.vercel.app/writeups</loc>
-    <lastmod>2026-11-29</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://mdrakibhasanapon.vercel.app/education</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mdrakibhasanapon.vercel.app/writeups</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://mdrakibhasanapon.vercel.app/contact</loc>
