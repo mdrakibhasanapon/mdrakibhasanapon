@@ -38,9 +38,20 @@ MD Rakib Hasan Apon is a cybersecurity practitioner and software engineer who co
 
 ---
 
-## CTF Writeups
+## Featured CTF Writeups (HI Cyber Con 2026)
 
-- Detailed challenge writeups, exploit scripts, and methodology from recent national and international CTF events are currently being documented and reviewed. They will be published at [https://mdrakibhasanapon.vercel.app/writeups](https://mdrakibhasanapon.vercel.app/writeups).
+- **ChronoGrind (Cryptography · 350 pts):** Solved an RSW96 2048-bit time-lock puzzle (9 billion squarings) via C + GNU MP (GMP) acceleration and ChaCha20-Poly1305 unsealing (`hiCTF{n1c3_w0rk_n0w_t4k3_s0m3_r3$t}`).
+- **Last Execution (Reverse Engineering · 400 pts):** Custom 64-bit EXE-9 VM bytecode emulation, exploiting a 786,432-iteration state cycle attractor to bypass 20 trillion operations and decoy telemetry (`hiCTF{3x3c_9_r3m3mb3rs_4ll_but_th3_l4st_h4lt_l13s}`).
+- **Obfuscated Flow (Reverse Engineering · 450 pts):** Defeated control-flow flattening in an x86-64 binary by inverting elliptic curve group relations and prime field discrete logarithms via BSGS (`hiCTF{m4th_c0ntr0l_fl0w_3ll1pt1c_dlog_4f7b2c9e}`).
+- **Night Batch (Reverse Engineering · 450 pts):** Reconstructed GnuCOBOL COMP-3 packed decimal equations and solved 23 non-linear modulo-10 constraints via Z3 SMT solver (`hiCTF{c0b0l_p4ck3d_d3c1mal_n1ghtly_b4tch!}`).
+- **Snapfile (Reverse Engineering · 185 pts):** Reversed stripped Crystal native ELF utility, reconstructing .snap container format, chunk Adler-32 descriptors, and Zstandard payloads (`hiCTF{r3c0nstruct3d_th3_sn4pf1l3_by73_by_by73}`).
+- **Cipher (Android / Mobile Security & Crypto · 478 pts):** JADX APK decompilation, extracting restricted 2,048-word lexicon dictionary to crack PBKDF2 iterations and unseal AES-256-GCM vault (`hiCTF{cryptography_should_be_implemnetd_properly}`).
+- **Cairn (Cryptography · 500 pts):** Traversed a 2^20 (1,048,576 steps) supersingular isogeny graph over Fp2 using modular polynomials Phi_l(X, Y) and SageMath (`hiCTF{w41k_th3_sup3rs1n9u14r_l46yr1ntH}`).
+- **The Quiet Divide (Network / Forensics · 300 pts):** Reassembled 110,248 packets across 185 HTTP streams from a 152MB PCAP, correlating industrial hardware shard IDX-S9 firmware handshake to identify authentic production release (`hiCTF{c8c46fdbd6e5e4eacabfba53a156ff9ab10567f2}`).
+- **Hall of Mirrors (Steganography / Cryptography · 92 pts):** Extracted MVM1 VM bytecode from an audio spectrogram, generating 48 ECDSA signatures with a 12-bit nonce bias and recovering private keys via Kannan/Babai LLL lattice reduction (`hiCTF{h1dd3n_numb3r_l4ttice_le4k}`).
+- **Blind Index (AI / LLM · 400 pts):** Defeated black-box vector embedding similarity oracle through Hamming-1 neighbor score averaging and gradient descent (`hiCTF{b02ce0cafd}`).
+
+Full interactive solutions and exploit scripts are published at [https://mdrakibhasanapon.vercel.app/writeups](https://mdrakibhasanapon.vercel.app/writeups).
 
 ---
 
