@@ -1,6 +1,6 @@
 # MD Rakib Hasan Apon
 
-> Cybersecurity Enthusiast, Competitive CTF Player (Team NullX), and Full-Stack App Developer from Dhaka, Bangladesh. Studying Computer Science & Engineering at Daffodil International University (DIU).
+> Cybersecurity Practitioner, Competitive CTF Player (Team NullX), and Full-Stack App Developer from Dhaka, Bangladesh. Studying Computer Science & Engineering at Daffodil International University (DIU).
 
 ## Summary
 
@@ -38,18 +38,18 @@ MD Rakib Hasan Apon is a cybersecurity practitioner and software engineer who co
 
 ---
 
-## Featured CTF Writeups (HI Cyber Con 2026)
+## Featured CTF Writeups (HI Cyber Con 2026 — 10 Solved Challenges)
 
-- **ChronoGrind (Cryptography · 350 pts):** Solved an RSW96 2048-bit time-lock puzzle (9 billion squarings) via C + GNU MP (GMP) acceleration and ChaCha20-Poly1305 unsealing (`hiCTF{n1c3_w0rk_n0w_t4k3_s0m3_r3$t}`).
-- **Last Execution (Reverse Engineering · 400 pts):** Custom 64-bit EXE-9 VM bytecode emulation, exploiting a 786,432-iteration state cycle attractor to bypass 20 trillion operations and decoy telemetry (`hiCTF{3x3c_9_r3m3mb3rs_4ll_but_th3_l4st_h4lt_l13s}`).
-- **Obfuscated Flow (Reverse Engineering · 450 pts):** Defeated control-flow flattening in an x86-64 binary by inverting elliptic curve group relations and prime field discrete logarithms via BSGS (`hiCTF{m4th_c0ntr0l_fl0w_3ll1pt1c_dlog_4f7b2c9e}`).
-- **Night Batch (Reverse Engineering · 450 pts):** Reconstructed GnuCOBOL COMP-3 packed decimal equations and solved 23 non-linear modulo-10 constraints via Z3 SMT solver (`hiCTF{c0b0l_p4ck3d_d3c1mal_n1ghtly_b4tch!}`).
-- **Snapfile (Reverse Engineering · 185 pts):** Reversed stripped Crystal native ELF utility, reconstructing .snap container format, chunk Adler-32 descriptors, and Zstandard payloads (`hiCTF{r3c0nstruct3d_th3_sn4pf1l3_by73_by_by73}`).
-- **Cipher (Android / Mobile Security & Crypto · 478 pts):** JADX APK decompilation, extracting restricted 2,048-word lexicon dictionary to crack PBKDF2 iterations and unseal AES-256-GCM vault (`hiCTF{cryptography_should_be_implemnetd_properly}`).
-- **Cairn (Cryptography · 500 pts):** Traversed a 2^20 (1,048,576 steps) supersingular isogeny graph over Fp2 using modular polynomials Phi_l(X, Y) and SageMath (`hiCTF{w41k_th3_sup3rs1n9u14r_l46yr1ntH}`).
-- **The Quiet Divide (Network / Forensics · 300 pts):** Reassembled 110,248 packets across 185 HTTP streams from a 152MB PCAP, correlating industrial hardware shard IDX-S9 firmware handshake to identify authentic production release (`hiCTF{c8c46fdbd6e5e4eacabfba53a156ff9ab10567f2}`).
-- **Hall of Mirrors (Steganography / Cryptography · 92 pts):** Extracted MVM1 VM bytecode from an audio spectrogram, generating 48 ECDSA signatures with a 12-bit nonce bias and recovering private keys via Kannan/Babai LLL lattice reduction (`hiCTF{h1dd3n_numb3r_l4ttice_le4k}`).
-- **Blind Index (AI / LLM · 400 pts):** Defeated black-box vector embedding similarity oracle through Hamming-1 neighbor score averaging and gradient descent (`hiCTF{b02ce0cafd}`).
+- **ChronoGrind (Cryptography · 350 pts):** Solved an RSW96 2048-bit time-lock puzzle ($9 \times 10^9$ sequential squarings) using OpenSSL Montgomery multiplication (`BN_mod_mul_montgomery`) with AVX2 hardware acceleration (385k squarings/sec). Derived ChaCha20-Poly1305 key from terminal residue (`hiCTF{n1c3_w0rk_n0w_t4k3_s0m3_r3$t}`).
+- **Last Execution (Reverse Engineering · 400 pts):** Emulated custom 64 KiB Harvard architecture EXE-9 VM. Discovered 786,432-iteration state attractor cycle shortcut bypassing $2 \times 10^{13}$ operations. Resolved decoy telemetry discrepancy (true R2: `FF975FD2B1F15576`) to derive AES-CBC unsealing key (`hiCTF{3x3c_9_r3m3mb3rs_4ll_but_th3_l4st_h4lt_l13s}`).
+- **Obfuscated Flow (Reverse Engineering · 450 pts):** De-obfuscated flattened OLLVM x86-64 binary dispatcher. Solved 5 mathematical blocks: Mersenne prime $M_{31}$ quadratic relations, elliptic curve point addition $T = P + [1337]Q$, BSGS discrete log, and a modular linear system over prime $p = \text{0xfffffffb}$ (`hiCTF{m4th_c0ntr0l_fl0w_3ll1pt1c_dlog_4f7b2c9e}`).
+- **Night Batch (Reverse Engineering · 450 pts):** Decompiled GnuCOBOL binary, reconstructed 18-digit IBM COMP-3 packed decimal parsing, and extracted 22 non-linear modulo-10 equations solved via Z3 SMT solver (`hiCTF{c0b0l_p4ck3d_d3c1mal_n1ghtly_b4tch!}`).
+- **Snapfile (Reverse Engineering · 185 pts):** Reversed stripped Crystal ELF utility (`snaptool`), mapped proprietary big-endian `.snap` container format, reverse-engineered 64-bit rolling checksum algorithm ($h_0 = \text{0x1357bdf02468ace1}$), and unsealed embedded ciphertext (`hiCTF{r3c0nstruct3d_th3_sn4pf1l3_by73_by_by73}`).
+- **Cipher (Android Security & Cryptography · 478 pts):** Decompiled `cipher.apk` with JADX, isolated sensor entropy collapse limiting PRNG seeds to 18 bits (262,144 keys), and cracked PBKDF2-HMAC-SHA256 iterations to unseal AES-256-GCM vault record 47 (`hiCTF{cryptography_should_be_implemnetd_properly}`).
+- **Cairn (Post-Quantum Cryptography · 500 pts):** Traversed a $2^{20} = 1,048,576$ step walk through a supersingular isogeny graph over $\mathbb{F}_{p^2}$ ($p = 256$-bit prime) using modular polynomials $\Phi_\ell(X, Y)$ for $\ell \in \{2, 3, 5, 7\}$ and SageMath canonical root sorting to unseal final AES-GCM checkpoint (`hiCTF{w41k_th3_sup3rs1n9u14r_l46yr1ntH}`).
+- **The Quiet Divide (Network Forensics · 300 pts):** Reassembled 110,248 packets from a 152MB PCAP. Correlated HTTP streams to detect decoy stream 114 vs genuine stream 204, reconstructing verified firmware v7.7.0 and recovering shard signing authority `IDX-S9` (`hiCTF{c8c46fdbd6e5e4eacabfba53a156ff9ab10567f2}`).
+- **Hall of Mirrors (Steganography & Cryptography · 92 pts):** Recovered optical OCR key `9C4F1E7A3B50D682` from an audio spectrogram, decoded SplitMix64 PRNG samples to carve MVM1 VM bytecode, and exploited 12-bit nonce bias in ECDSA signatures via Kannan/Babai CVP LLL lattice reduction (`hiCTF{h1dd3n_numb3r_l4ttice_le4k}`).
+- **Blind Index (AI / LLM Security · 400 pts):** Inverted continuous vector embedding distance oracle using a second-difference estimator $f(r) \approx f(s_i) + f(s_j) - f(d_{ij})$ cancelling cross-token attention noise under Hamming-1 substitutions to reconstruct target flag tokens (`hiCTF{b02ce0cafd}`).
 
 Full interactive solutions and exploit scripts are published at [https://mdrakibhasanapon.vercel.app/writeups](https://mdrakibhasanapon.vercel.app/writeups).
 
@@ -57,7 +57,7 @@ Full interactive solutions and exploit scripts are published at [https://mdrakib
 
 ## Skills & Technologies
 
-- **Security & Tools:** Burp Suite, Nmap, Wireshark, Metasploit, Ghidra, Linux (Kali, Ubuntu, Arch), Docker, Git.
+- **Security & Tools:** Burp Suite, Nmap, Wireshark, Metasploit, Ghidra, Linux (Kali, Ubuntu, Arch), Docker, Git, Z3 SMT Solver, SageMath.
 - **Programming & Scripting:** Python, JavaScript, TypeScript, C, C++, Bash/Shell.
 - **Web & Mobile Engineering:** React, Node.js, Express, REST APIs, HTML5, CSS3, Tailwind CSS, Responsive Design.
 - **Databases:** PostgreSQL, MySQL, MongoDB, Firebase.

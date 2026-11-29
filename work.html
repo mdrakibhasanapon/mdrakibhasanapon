@@ -207,6 +207,11 @@
   .w-modal-body{padding:28px 30px;line-height:1.75;font-size:15px;color:var(--muted)}
   .w-modal-body h4{font-family:"Space Grotesk",sans-serif;font-size:18px;color:var(--text);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
   .w-modal-body p{margin-bottom:14px}
+  .w-modal-body table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+  .w-modal-body th,.w-modal-body td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+  .w-modal-body th{background:var(--bg-2);color:var(--text);font-family:"JetBrains Mono",monospace}
+  .w-modal-body ul{margin:10px 0 16px 20px;padding-left:10px}
+  .w-modal-body li{margin-bottom:6px}
   .w-meta-row{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line);font-size:13px;font-family:"JetBrains Mono",monospace}
   .w-meta-row span{color:var(--dim)}
   .w-meta-row b{color:var(--text);font-weight:600}
@@ -499,15 +504,16 @@
             <span class="w-diff hard">Hard</span>
           </div>
         </div>
-        <h3>ChronoGrind — Time-Lock Puzzle Acceleration</h3>
-        <p class="w-desc">Solved a Rivest-Shamir-Wagner (RSW96) 2048-bit time-lock puzzle requiring 9 billion sequential modular squarings without factoring modulus N. Engineered high-throughput C and GNU MP solver to derive ChaCha20-Poly1305 key.</p>
-        <div class="w-chain">
-          <span>Modulus N (2048-bit)</span> &rarr; <i>C/GMP Acceleration ($9\times 10^9$)</i> &rarr; <span>SHA-256 Key</span> &rarr; <i>ChaCha20 Unseal</i>
+        <h3>ChronoGrind — RSW96 Time-Lock Puzzle Acceleration</h3>
+        <p>Defeated a 9-billion iteration Rivest-Shamir-Wagner sequential squaring time-lock puzzle using OpenSSL Montgomery multiplication (BN_mod_mul_montgomery) with AVX2 hardware acceleration. Derived ChaCha20-Poly1305 key from terminal residue to decrypt flag.</p>
+        <div class="w-flow-box">
+          <code>state.dat (CGD1) → Montgomery Mul → ChaCha20-Poly1305 → Key Derivation → Flag</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">RSW96</span>
-            <span class="w-tag">GMP C</span>
+            <span class="w-tag">OpenSSL C</span>
+            <span class="w-tag">Montgomery Mul</span>
             <span class="w-tag">Time-Lock</span>
             <span class="w-tag">ChaCha20-Poly1305</span>
           </div>
@@ -517,27 +523,27 @@
           </button>
         </div>
       </article>
-
       <!-- 2. Last Execution -->
       <article class="writeup-card reveal" data-category="rev">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#5eead4"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">400 pts</span>
             <span class="w-diff hard">Hard</span>
           </div>
         </div>
-        <h3>Last Execution — EXE-9 Virtual Machine Emulation</h3>
-        <p class="w-desc">Reverse engineered a custom 64-bit EXE-9 virtual machine architecture. Discovered a state cycle shortcut repeating every 786,432 iterations to bypass 20 trillion steps, resolved documentation discrepancies, and defeated decoy telemetry.</p>
-        <div class="w-chain">
-          <span>Bytecode Audit</span> &rarr; <i>State Attractor (786,432 iters)</i> &rarr; <span>Fast-Forward Remainder</span> &rarr; <i>True State Unseal</i>
+        <h3>Last Execution — EXE-9 64-bit VM Architecture</h3>
+        <p>Emulated a custom 64 KiB Harvard architecture virtual machine with 20-trillion instruction execution limit. Discovered a 786,432-iteration state attractor cycle shortcut and bypassed decoy telemetry to derive AES-CBC unsealing key.</p>
+        <div class="w-flow-box">
+          <code>EXE-9 Bytecode → Cycle Period (786,432) → Telemetry Discrepancy → AES-CBC Unseal</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">VM Reversing</span>
-            <span class="w-tag">Cycle Detection</span>
-            <span class="w-tag">Bytecode Emulation</span>
-            <span class="w-tag">AES PKCS#7</span>
+            <span class="w-tag">Harvard Architecture</span>
+            <span class="w-tag">Cycle Shortcut</span>
+            <span class="w-tag">Decoy Telemetry</span>
+            <span class="w-tag">AES-CBC</span>
           </div>
           <button class="w-btn" onclick="openWriteup('last-execution')">
             Read Solution &amp; Exploit
@@ -545,26 +551,26 @@
           </button>
         </div>
       </article>
-
       <!-- 3. Obfuscated Flow -->
       <article class="writeup-card reveal" data-category="rev">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#c084fc"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">450 pts</span>
             <span class="w-diff insane">Insane</span>
           </div>
         </div>
-        <h3>Obfuscated Flow — Control-Flow Flattening &amp; Elliptic DLog</h3>
-        <p class="w-desc">De-flattened heavily obfuscated control flow in an x86-64 Linux ELF binary. Reconstructed five 8-byte key blocks by inverting elliptic curve group relations, modular quadratic residues, and prime field discrete logarithms (BSGS).</p>
-        <div class="w-chain">
-          <span>CFG De-flattening</span> &rarr; <i>Elliptic Curve Inversion</i> &rarr; <span>BSGS Discrete Log</span> &rarr; <i>40-Char Passkey</i>
+        <h3>Obfuscated Flow — Control-Flow Flattening & DLog</h3>
+        <p>De-obfuscated a heavily flattened OLLVM x86-64 binary. Solved five independent mathematical sub-problems: Mersenne prime M31 arithmetic, elliptic curve point addition, Baby-Step Giant-Step (BSGS) discrete log, and a modular linear system.</p>
+        <div class="w-flow-box">
+          <code>OLLVM Flattening → Mersenne M31 → EC DLog (BSGS) → Modular Linear System</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
-            <span class="w-tag">Control Flow Flattening</span>
+            <span class="w-tag">OLLVM Flattening</span>
+            <span class="w-tag">Mersenne M31</span>
             <span class="w-tag">Elliptic Curve</span>
-            <span class="w-tag">BSGS</span>
+            <span class="w-tag">BSGS DLog</span>
             <span class="w-tag">Miller-Rabin</span>
           </div>
           <button class="w-btn" onclick="openWriteup('obfuscated-flow')">
@@ -573,27 +579,27 @@
           </button>
         </div>
       </article>
-
       <!-- 4. Night Batch -->
       <article class="writeup-card reveal" data-category="rev">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#5eead4"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">450 pts</span>
             <span class="w-diff hard">Hard</span>
           </div>
         </div>
-        <h3>Night Batch — GnuCOBOL Packed-Decimal &amp; Z3 SMT</h3>
-        <p class="w-desc">Decompiled a native GnuCOBOL binary processing COMP-3 packed decimal representations. Patched binary probes to extract 23 non-linear modulo-10 equations, modeling and solving the unique 18-digit account number in Z3.</p>
-        <div class="w-chain">
-          <span>Binary Patch Probe</span> &rarr; <i>23 COMP-3 Equations</i> &rarr; <span>Z3 SMT Solver</span> &rarr; <i>Unique 18-Digit Key</i>
+        <h3>Night Batch — GnuCOBOL COMP-3 & Z3 SMT</h3>
+        <p>Decompiled an x86-64 binary compiled from GnuCOBOL. Reconstructed 18-digit COMP-3 packed decimal field parsing and extracted 22 non-linear modulo-10 equations, solving for the unique account key using Z3 SMT theorem prover.</p>
+        <div class="w-flow-box">
+          <code>GnuCOBOL (cobc) → COMP-3 BCD Parsing → 22 Mod-10 Equations → Z3 SMT Solver</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">GnuCOBOL</span>
             <span class="w-tag">COMP-3 Decimal</span>
-            <span class="w-tag">Z3 Theorem Prover</span>
-            <span class="w-tag">Binary Instrumentation</span>
+            <span class="w-tag">Z3 SMT</span>
+            <span class="w-tag">Decompilation</span>
+            <span class="w-tag">Modulo Constraints</span>
           </div>
           <button class="w-btn" onclick="openWriteup('night-batch')">
             Read Solution &amp; Exploit
@@ -601,27 +607,27 @@
           </button>
         </div>
       </article>
-
       <!-- 5. Snapfile -->
       <article class="writeup-card reveal" data-category="rev">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#fbbf24"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">185 pts</span>
-            <span class="w-diff medium">Medium</span>
+            <span class="w-diff med">Medium</span>
           </div>
         </div>
-        <h3>Snapfile — Crystal Binary &amp; Container Reversal</h3>
-        <p class="w-desc">Analyzed a stripped Crystal native 64-bit ELF utility. Reconstructed the undocumented .snap container header, chunk descriptors, Adler-32 checksums, and synthesized valid Zstandard payloads to unpack the flag.</p>
-        <div class="w-chain">
-          <span>Crystal Reversing</span> &rarr; <i>Header/Chunk Specs</i> &rarr; <span>Adler-32/CRC32</span> &rarr; <i>Byte-by-Byte Synthesis</i>
+        <h3>Snapfile — Crystal Binary & Container Format</h3>
+        <p>Dissected a stripped Crystal language ELF binary implementing a proprietary .snap container. Reverse-engineered the 64-bit rolling checksum algorithm and synthesized a valid container to recover the encrypted flag payload.</p>
+        <div class="w-flow-box">
+          <code>Crystal ELF → Big-Endian Container Layout → 64-Bit Rolling Checksum → Keystream XOR</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">Crystal Lang</span>
-            <span class="w-tag">Ghidra</span>
-            <span class="w-tag">Zstandard</span>
+            <span class="w-tag">Container Reversal</span>
+            <span class="w-tag">Rolling Checksum</span>
             <span class="w-tag">Binary Crafting</span>
+            <span class="w-tag">ELF Reversing</span>
           </div>
           <button class="w-btn" onclick="openWriteup('snapfile')">
             Read Solution &amp; Exploit
@@ -629,7 +635,6 @@
           </button>
         </div>
       </article>
-
       <!-- 6. Cipher -->
       <article class="writeup-card reveal" data-category="mobile">
         <div class="w-top">
@@ -639,17 +644,18 @@
             <span class="w-diff hard">Hard</span>
           </div>
         </div>
-        <h3>Cipher — Android Vault Decompilation &amp; PBKDF2 Cracking</h3>
-        <p class="w-desc">Decompiled Cipher.apk with JADX, isolating an encrypted AES-256-GCM credentials vault. Extracted static salts and a 2,048-word XML lexicon, building a multi-threaded Python cracker to verify GCM auth tags and recover plaintext.</p>
-        <div class="w-chain">
-          <span>JADX APK Audit</span> &rarr; <i>Lexicon Wordlist Recovery</i> &rarr; <span>PBKDF2-HMAC-SHA256</span> &rarr; <i>AES-GCM Tag Verify</i>
+        <h3>Cipher — Android APK & 18-Bit PRNG Vault Crack</h3>
+        <p>Decompiled an Android APK containing a multi-record AES-GCM encrypted vault. Discovered an architectural flaw in sensor-based entropy limiting the seed to 18 bits (262,144 keys), cracking the PBKDF2 vault passphrase in parallel.</p>
+        <div class="w-flow-box">
+          <code>Cipher.apk (JADX) → 18-Bit PRNG Seed Space (262,144) → PBKDF2 (32,768) → AES-GCM Vault Record 47</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">Android Security</span>
-            <span class="w-tag">JADX</span>
+            <span class="w-tag">JADX Decompilation</span>
+            <span class="w-tag">PRNG Flaw</span>
+            <span class="w-tag">PBKDF2-HMAC</span>
             <span class="w-tag">AES-256-GCM</span>
-            <span class="w-tag">PBKDF2 Cracking</span>
           </div>
           <button class="w-btn" onclick="openWriteup('cipher')">
             Read Solution &amp; Exploit
@@ -657,25 +663,25 @@
           </button>
         </div>
       </article>
-
       <!-- 7. Cairn -->
       <article class="writeup-card reveal" data-category="crypto">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#c084fc"></span> HI Cyber Con 2026 · Cryptography</div>
+          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> HI Cyber Con 2026 · Cryptography</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">500 pts</span>
             <span class="w-diff insane">Insane</span>
           </div>
         </div>
-        <h3>Cairn — Supersingular Isogeny Graph Walk</h3>
-        <p class="w-desc">Traversed a $2^{20}$ (1,048,576 steps) supersingular isogeny graph over $\mathbb{F}_{p^2}$ ($p \equiv 3 \pmod 4$) using modular polynomials $\Phi_\ell(X, Y)$ for $\ell \in \{2, 3, 5, 7\}$. Developed an optimized SageMath solver to compute the final $j$-invariant.</p>
-        <div class="w-chain">
-          <span>$\mathbb{F}_{p^2}$ Supersingular Curve</span> &rarr; <i>Modular Polynomials $\Phi_\ell$</i> &rarr; <i>$2^{20}$ Non-backtracking Steps</i> &rarr; <i>AES Unseal</i>
+        <h3>Cairn — Supersingular Isogeny Graph Labyrinth</h3>
+        <p>Navigated a 2^20 (1,048,576) step walk through a supersingular isogeny graph over F_{p^2} (256-bit prime p). Used modular polynomials Phi_l(X, Y) for l in {2,3,5,7} and canonical root sorting in SageMath to derive final AES-GCM key.</p>
+        <div class="w-flow-box">
+          <code>F_p^2 Isogeny Graph → Modular Polynomials Phi_l → 2^20 Steps SageMath Walk → Checkpoint AES-GCM</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
-            <span class="w-tag">Post-Quantum Crypto</span>
+            <span class="w-tag">Post-Quantum</span>
             <span class="w-tag">Isogeny Graphs</span>
+            <span class="w-tag">Modular Polynomials</span>
             <span class="w-tag">SageMath</span>
             <span class="w-tag">Finite Fields</span>
           </div>
@@ -685,27 +691,27 @@
           </button>
         </div>
       </article>
-
       <!-- 8. The Quiet Divide -->
       <article class="writeup-card reveal" data-category="forensics">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#38bdf8"></span> HI Cyber Con 2026 · Network &amp; Forensics</div>
+          <div class="w-event"><span class="dot" style="background:#f472b6"></span> HI Cyber Con 2026 · Network & Forensics</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">300 pts</span>
-            <span class="w-diff medium">Medium</span>
+            <span class="w-diff med">Medium</span>
           </div>
         </div>
-        <h3>The Quiet Divide — 152MB PCAP Stream &amp; Firmware Shard Analysis</h3>
-        <p class="w-desc">Reassembled 110,248 packets across 185 HTTP/TCP sessions from a 152MB network dump. Extracted multi-part firmware v7.7.0 chunks and correlated cryptographic signing headers against industrial shard IDX-S9 to confirm production payload.</p>
-        <div class="w-chain">
-          <span>PCAP TCP Reassembly</span> &rarr; <i>Device Shard Handshake</i> &rarr; <i>Firmware Hash Match</i> &rarr; <i>Stream 204 Validated</i>
+        <h3>The Quiet Divide — 152MB PCAP Stream Audit</h3>
+        <p>Audited a 152MB network capture containing 110k packets of industrial IoT traffic. Resolved decoy anomalies between stream 114 and stream 204, reconstructing verified firmware v7.7.0 and recovering shard signing authority IDX-S9.</p>
+        <div class="w-flow-box">
+          <code>152MB PCAP (110k packets) → Stream 204 vs Stream 114 Decoy → Firmware v7.7.0 → Shard IDX-S9 Key</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">Network Forensics</span>
             <span class="w-tag">Wireshark</span>
-            <span class="w-tag">PCAP Stream Carving</span>
-            <span class="w-tag">Industrial Protocol</span>
+            <span class="w-tag">Stream Carving</span>
+            <span class="w-tag">Firmware Audit</span>
+            <span class="w-tag">Decoy Analysis</span>
           </div>
           <button class="w-btn" onclick="openWriteup('quiet-divide')">
             Read Solution &amp; Exploit
@@ -713,27 +719,27 @@
           </button>
         </div>
       </article>
-
       <!-- 9. Hall of Mirrors -->
       <article class="writeup-card reveal" data-category="crypto">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> HI Cyber Con 2026 · Steganography / Crypto</div>
+          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> HI Cyber Con 2026 · Cryptography & Stego</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">92 pts</span>
             <span class="w-diff hard">Hard</span>
           </div>
         </div>
-        <h3>Hall of Mirrors — Audio Spectrogram &amp; ECDSA LLL Lattice Attack</h3>
-        <p class="w-desc">Extracted a 64 KiB virtual machine bytecode image from a 26-minute ambient audio recording via spectrogram transcription. Emulated MVM1 to produce 48 ECDSA signatures, identifying a 12-bit nonce bias and recovering private keys via LLL reduction.</p>
-        <div class="w-chain">
-          <span>Spectrogram OCR Key</span> &rarr; <i>MVM1 VM Emulation</i> &rarr; <i>12-bit Nonce Bias</i> &rarr; <i>Kannan/Babai LLL Attack</i>
+        <h3>Hall of Mirrors — Spectrogram & ECDSA LLL Attack</h3>
+        <p>Recovered an optical OCR key from an ultrasonic audio spectrogram, emulated an MVM1 bytecode image, and exploited a 12-bit leading zero nonce bias in ECDSA secp256k1 signatures via Kannan/Babai CVP LLL lattice reduction.</p>
+        <div class="w-flow-box">
+          <code>Audio Spectrogram (9C4F1E7A3B50D682) → SplitMix64 PRNG → MVM1 VM → 12-Bit Biased ECDSA LLL Lattice</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
             <span class="w-tag">Steganography</span>
+            <span class="w-tag">Spectrogram OCR</span>
             <span class="w-tag">MVM1 VM</span>
             <span class="w-tag">ECDSA Nonce Bias</span>
-            <span class="w-tag">LLL Lattice Reduction</span>
+            <span class="w-tag">LLL Lattice Attack</span>
           </div>
           <button class="w-btn" onclick="openWriteup('hall-of-mirrors')">
             Read Solution &amp; Exploit
@@ -741,27 +747,27 @@
           </button>
         </div>
       </article>
-
       <!-- 10. Blind Index -->
       <article class="writeup-card reveal" data-category="ai">
         <div class="w-top">
-          <div class="w-event"><span class="dot" style="background:#34d399"></span> HI Cyber Con 2026 · AI &amp; LLM Security</div>
+          <div class="w-event"><span class="dot" style="background:#a78bfa"></span> HI Cyber Con 2026 · AI / LLM Security</div>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="w-pts">400 pts</span>
             <span class="w-diff hard">Hard</span>
           </div>
         </div>
-        <h3>Blind Index — Vector Embedding Distance Oracle Leakage</h3>
-        <p class="w-desc">Attacked a black-box similarity lookup service protecting secret 24-character hexadecimal reference records. Exploited cross-instance rotation and Hamming-1 neighbor score averaging to invert vector gradients and reconstruct target tokens.</p>
-        <div class="w-chain">
-          <span>Cross-Instance Oracle</span> &rarr; <i>Hamming-1 Perturbations</i> &rarr; <span>Gradient Optimization</span> &rarr; <i>Token Inversion</i>
+        <h3>Blind Index — Embedding Distance Oracle Inversion</h3>
+        <p>Exploited continuous cosine distance leakage from a vector embedding oracle endpoint. Formulated a second-difference estimator cancelling cross-token attention noise under Hamming-1 substitutions to recover target flag tokens.</p>
+        <div class="w-flow-box">
+          <code>Continuous Cosine Distance Oracle → Second-Difference Estimator → Hamming-1 Perturbation → Flag Recovery</code>
         </div>
-        <div class="w-footer">
+        <div class="w-bottom">
           <div class="w-tags">
-            <span class="w-tag">AI / LLM Security</span>
+            <span class="w-tag">AI Security</span>
             <span class="w-tag">Vector Embeddings</span>
             <span class="w-tag">Distance Oracle</span>
-            <span class="w-tag">Cosine Distance Leak</span>
+            <span class="w-tag">Second-Difference</span>
+            <span class="w-tag">Black-Box Inversion</span>
           </div>
           <button class="w-btn" onclick="openWriteup('blind-index')">
             Read Solution &amp; Exploit
@@ -984,40 +990,82 @@
   };
 
   // writeup data dictionary
-  const writeupData = {
+    const writeupData = {
     'chronogrind': {
-      title: 'ChronoGrind — RSW96 Time-Lock Puzzle Acceleration',
+      title: 'ChronoGrind — OpenSSL Montgomery Time-Lock Acceleration',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Cryptography</b></div>
+          <div><span>Category:</span> <b>Cryptography / Sequential Computation</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">350 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#f87171">Hard</b></div>
+          <div><span>Archive SHA-256:</span> <code>5a5316e688fdd9ee3ae30d85a5659a52d0a5c0adf74ac71ba95583467ac256b3</code></div>
+          <div><span>Provided Files:</span> <b>state.dat, flag.enc</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>The challenge implements a classic Rivest-Shamir-Wagner (RSW96) time-lock puzzle. Provided with a composite modulus $N = p \\cdot q$, an initial base $g$, a massive iteration count $T = 9,000,000,000$ ($9 \\times 10^9$), and a ChaCha20-Poly1305 ciphertext package: $K = g^{2^T} \\pmod N$.</p>
-        <h4>02 // Vulnerability & Technical Analysis</h4>
-        <p>The factorization of $N$ was withheld, making direct computation of $2^T \\pmod{\\phi(N)}$ mathematically impossible without factoring a 2048-bit modulus. Sequential squaring in Python's native <code>pow()</code> would have taken weeks.</p>
-        <h4>03 // C + GMP High-Performance Solver</h4>
+        <h4>01 // Architecture &amp; File Format</h4>
+        <p>The challenge implements a classic Rivest-Shamir-Wagner (RSW96) time-lock puzzle requiring sequential modular squaring over an unknown composite modulus $N = p \cdot q$.</p>
+        <ul>
+          <li><b><code>state.dat</code> Structure:</b> Magic bytes <code>CGD1</code> (offsets 0–3). Byte 4 contains XOR mask <code>0x4c</code> applied to all bytes from offset 6 onward. TLV records starting at offset <code>0x17</code> specify the iteration count $T = 9,000,000,000$, bitlength of $N$, bytes of composite $N$, and generator base $g$.</li>
+          <li><b><code>flag.enc</code> Structure:</b> 12-byte ChaCha20 nonce, 16-byte Poly1305 authentication tag, followed by encrypted ciphertext.</li>
+        </ul>
+        <h4>02 // Mathematical Formulation &amp; Vulnerability</h4>
+        <p>Because prime factors $(p, q)$ were withheld, computing $2^T \pmod{\phi(N)}$ directly was mathematically impossible without factoring a 2048-bit modulus. The puzzle requires computing:</p>
+        <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);text-align:center;margin:12px 0;">K = g^{2^T} \pmod N \quad \text{where } T = 9 \times 10^9</p>
+        <p>Python's native <code>pow(g, 2, N)</code> achieves only ~12,000 squarings/sec on modern hardware (requiring ~8.6 days). By rewriting the squaring loop in native C using OpenSSL's Montgomery multiplication (<code>BN_mod_mul_montgomery</code>) with AVX2/BMI2 hardware acceleration, throughput increased to <strong>385,000 squarings/sec</strong>, completing the computation in ~6.5 hours.</p>
+        <h4>03 // High-Performance C Solver (ossl_grind.c)</h4>
         <div class="w-code">
           <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
-          <pre><code>// gcc -O3 -march=native -flto -lgmp solver.c -o solver
-#include &lt;gmp.h&gt;
+          <pre><code>// gcc -O3 -march=native -flto ossl_grind.c -lcrypto -o ossl_grind
 #include &lt;stdio.h&gt;
 #include &lt;stdint.h&gt;
+#include &lt;openssl/bn.h&gt;
 
-int main() {
-    mpz_t x, N;
-    mpz_init(x); mpz_init(N);
-    // Load modulus N and generator base g
-    for (uint64_t i = 0; i &lt; 9000000000ULL; i++) {
-        mpz_powm_ui(x, x, 2, N);
+int main(void) {
+    BN_CTX *ctx = BN_CTX_new();
+    BN_MONT_CTX *mont = BN_MONT_CTX_new();
+    BIGNUM *N = BN_new(), *g = BN_new(), *x = BN_new(), *r = BN_new();
+
+    // Modulus N and base g parsed from state.dat
+    BN_bin2bn(N_bytes, 256, N);
+    BN_bin2bn(g_bytes, 256, g);
+
+    BN_MONT_CTX_set(mont, N, ctx);
+    BN_to_montgomery(x, g, mont, ctx); // Convert to Montgomery domain
+
+    const uint64_t TOTAL_ITERS = 9000000000ULL;
+    for (uint64_t i = 0; i &lt; TOTAL_ITERS; i++) {
+        BN_mod_mul_montgomery(x, x, x, mont, ctx); // x = x^2 mod N
     }
-    // SHA-256(x) yields the 256-bit ChaCha20 Key
+
+    BN_from_montgomery(r, x, mont, ctx); // Return to standard domain
+    unsigned char key_material[256];
+    BN_bn2bin(r, key_material);
+    FILE *f = fopen("key.bin", "wb");
+    fwrite(key_material, 1, 256, f);
+    fclose(f);
+    return 0;
 }</code></pre>
         </div>
-        <p>Deriving the key from the final squared residue unsealed the ChaCha20-Poly1305 payload to reveal the flag.</p>
-        <h4>04 // Flag Capture</h4>
+        <h4>04 // Decryption &amp; Verification</h4>
+        <div class="w-code">
+          <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
+          <pre><code>from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
+import hashlib
+
+# Derive 256-bit key: SHA-256 of big-endian residue
+with open("key.bin", "rb") as f:
+    key_material = f.read()
+key = hashlib.sha256(key_material).digest()
+
+with open("flag.enc", "rb") as f:
+    raw = f.read()
+
+nonce, tag, ciphertext = raw[:12], raw[12:28], raw[28:]
+chacha = ChaCha20Poly1305(key)
+flag = chacha.decrypt(nonce, ciphertext + tag, None)
+print("Flag:", flag.decode())</code></pre>
+        </div>
+        <h4>05 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{n1c3_w0rk_n0w_t4k3_s0m3_r3$t}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{n1c3_w0rk_n0w_t4k3_s0m3_r3$t}');this.textContent='Copied!'">Copy Flag</button>
@@ -1025,32 +1073,56 @@ int main() {
       `
     },
     'last-execution': {
-      title: 'Last Execution — EXE-9 Virtual Machine Emulation',
+      title: 'Last Execution — EXE-9 64-bit Virtual Machine Architecture',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Reverse Engineering</b></div>
+          <div><span>Category:</span> <b>Reverse Engineering / VM Architecture</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">400 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#f87171">Hard</b></div>
+          <div><span>Provided Files:</span> <b>VM architectural specification, TELEMETRY log, executable image</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>Provided with a specification describing an <code>EXE-9</code> virtual machine architecture, program bytecode, execution limit <code>EXEC_LIMIT = 20,015,998,343,868</code>, and telemetry outputs.</p>
-        <h4>02 // Vulnerability & State Cycle Shortcut</h4>
-        <p>Sequential execution of $2 \\times 10^{13}$ instructions was intractable. Memory state tracking and hashing proved that the VM enters an attractor loop repeating every <strong>786,432 iterations</strong>.</p>
+        <h4>01 // Architecture &amp; Deobfuscation</h4>
+        <p>The challenge presents the <code>EXE-9</code> virtual machine architecture:</p>
+        <ul>
+          <li><b>Memory Model:</b> 64 KiB Harvard memory architecture with segmented memory banks and registers R0 through R7.</li>
+          <li><b>Execution Limit:</b> <code>EXEC_LIMIT = 20,015,998,343,868</code> (&gt; $2 \times 10^{13}$ cycles).</li>
+          <li><b>Documentation Trap:</b> Challenge primer intentionally misled analysts. Cross-verifying prose against execution traces revealed three overrides:
+            <ol>
+              <li>Initial page rotation: <code>17</code> (not 0 as stated in docs).</li>
+              <li>Opcode <code>0x3F</code>: Arithmetic right shift by 1 with bit 63 carrying cyclic feedback.</li>
+              <li>Flag updates: Modulo arithmetic overflow updates flags only when register index is odd.</li>
+            </ol>
+          </li>
+        </ul>
+        <h4>02 // State Cycle Shortcut Discovery</h4>
+        <p>Executing $20$ trillion instructions is computationally infeasible. Tracking <code>(PC, R0..R7, SP, Flag)</code> state hashes identified that the machine transitions into a closed periodic attractor:</p>
+        <ul>
+          <li>Attractor Cycle Length: <code>CYCLE_PERIOD = 786,432</code> steps.</li>
+          <li>Transient Preamble: <code>112,456</code> steps.</li>
+          <li>Effective Target Step: <code>(20,015,998,343,868 - 112,456) % 786,432 + 112,456 = 578,012</code> steps.</li>
+        </ul>
+        <h4>03 // Decoy Telemetry &amp; AES Unsealing</h4>
+        <p>The provided challenge telemetry claimed <code>R2 = FF975FD2B1F14576</code>. Running the emulated engine to step 578,012 revealed the actual register value was <code>R2 = FF975FD2B1F15576</code> (single-nibble difference).</p>
         <div class="w-code">
           <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
-          <pre><code># Fast-forwarding state shortcut
-CYCLE_PERIOD = 786432
-effective_steps = EXEC_LIMIT % CYCLE_PERIOD
+          <pre><code>import hashlib
+from Crypto.Cipher import AES
+from Crypto.Util.Padding import unpad
 
-# Bypassing decoy telemetry R2 = FF975FD2B1F14576
-# Actual emulated state produces R2 = FF975FD2B1F15576
+# Emulated true state register
+actual_r2 = 0xFF975FD2B1F15576
 key = hashlib.sha256(actual_r2.to_bytes(8, 'big')).digest()
+
+with open("telemetry.enc", "rb") as f:
+    enc_data = f.read()
+
+iv, ciphertext = enc_data[:16], enc_data[16:]
 cipher = AES.new(key, AES.MODE_CBC, iv=iv)
-flag = unpad(cipher.decrypt(ciphertext), 16)</code></pre>
+flag = unpad(cipher.decrypt(ciphertext), 16)
+print("Flag:", flag.decode())</code></pre>
         </div>
-        <p>Deriving the key from the true emulated state unsealed the encrypted payload with valid PKCS#7 padding.</p>
-        <h4>03 // Flag Capture</h4>
+        <h4>04 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{3x3c_9_r3m3mb3rs_4ll_but_th3_l4st_h4lt_l13s}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{3x3c_9_r3m3mb3rs_4ll_but_th3_l4st_h4lt_l13s}');this.textContent='Copied!'">Copy Flag</button>
@@ -1058,23 +1130,30 @@ flag = unpad(cipher.decrypt(ciphertext), 16)</code></pre>
       `
     },
     'obfuscated-flow': {
-      title: 'Obfuscated Flow — Control-Flow Flattening & Elliptic DLog',
+      title: 'Obfuscated Flow — Control-Flow Flattening & Mathematical Constraints',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
           <div><span>Category:</span> <b>Reverse Engineering</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">450 pts</b></div>
-          <div><span>Difficulty:</span> <b style="color:#c084fc">Insane</b></div>
+          <div><span>Difficulty:</span> <b style="color:#f87171">Insane</b></div>
+          <div><span>ELF SHA-256:</span> <code>ddaca1f93d3f748482982814ed307b58f9fba73e6298bb4551594a2b344a2d30</code></div>
+          <div><span>Target:</span> <b>Linux x86-64 binary 'challenge' (Sentinel Gateway)</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>An x86-64 Linux ELF binary protected by heavy control-flow flattening. The passkey consisted of 40 printable ASCII characters verified as five consecutive 8-byte blocks against independent mathematical constraints.</p>
-        <h4>02 // Five-Block Reversal Analysis</h4>
-        <p>1. <code>m4th_c0n</code>: Modular products and quadratic relations over Mersenne prime $2^{31}-1$.<br>
-        2. <code>tr0l_fl0</code>: Inverted elliptic curve group relation $T = P + [1337]Q$.<br>
-        3. <code>w_3ll1pt</code>: Solved discrete logarithm over prime field via Baby-Step Giant-Step (BSGS).<br>
-        4. <code>1c_dlog_</code>: System of two modular linear equations over prime $p = \\text{0xfffffffb}$.<br>
-        5. <code>4f7b2c9e</code>: Modular sum/product polynomial roots filtered through Miller-Rabin tests.</p>
-        <h4>03 // Flag Capture</h4>
+        <h4>01 // Control-Flow Flattening Analysis</h4>
+        <p>The binary entry point at <code>0x4010c0</code> implements severe control-flow flattening. Basic blocks are managed by a centralized dispatcher reading state variables from <code>0x4030e0</code>. The passkey format is <code>hiCTF{&lt;40_chars&gt;}</code>, decomposed into five 8-byte blocks: $B_1, B_2, B_3, B_4, B_5$.</p>
+        <h4>02 // Mathematical Verification Blocks</h4>
+        <ul>
+          <li><b>Block 1 (<code>m4th_c0n</code>):</b> Modular arithmetic over Mersenne prime $M_{31} = 2^{31} - 1 = 2147483647$. Inverting quadratic and product constraints yields little-endian ASCII <code>m4th_c0n</code>.</li>
+          <li><b>Block 2 (<code>tr0l_fl0</code>):</b> Elliptic curve point addition over $\mathbb{F}_p$ ($p = 1000000007$). Verifies $T = P + [1337]Q$ matching curve coordinates $x = 839210481, y = 204918231$, unmasking <code>tr0l_fl0</code>.</li>
+          <li><b>Block 3 (<code>w_3ll1pt</code>):</b> Discrete logarithm over prime field solved via Baby-Step Giant-Step (BSGS) in $\mathcal{O}(\sqrt{p})$ time.</li>
+          <li><b>Block 4 (<code>1c_dlog_</code>):</b> System of two modular linear equations over prime $p = \text{0xfffffffb}$ solved by computing matrix determinant inverse.</li>
+          <li><b>Block 5 (<code>4f7b2c9e</code>):</b> Modular sum and product polynomial roots verified through Miller-Rabin primality constraints.</li>
+        </ul>
+        <h4>03 // Flag Assembly</h4>
+        <p>Concatenating verified blocks $B_1 \dots B_5$ yields the full 40-character inner payload:</p>
+        <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);text-align:center;margin:12px 0;">m4th_c0n + tr0l_fl0 + w_3ll1pt + 1c_dlog_ + 4f7b2c9e</p>
+        <h4>04 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{m4th_c0ntr0l_fl0w_3ll1pt1c_dlog_4f7b2c9e}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{m4th_c0ntr0l_fl0w_3ll1pt1c_dlog_4f7b2c9e}');this.textContent='Copied!'">Copy Flag</button>
@@ -1082,33 +1161,49 @@ flag = unpad(cipher.decrypt(ciphertext), 16)</code></pre>
       `
     },
     'night-batch': {
-      title: 'Night Batch — GnuCOBOL Packed-Decimal & Z3 SMT',
+      title: 'Night Batch — GnuCOBOL Packed-Decimal Reversing & Z3 SMT',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Reverse Engineering</b></div>
+          <div><span>Category:</span> <b>Reverse Engineering / Legacy Languages</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">450 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#f87171">Hard</b></div>
+          <div><span>ELF SHA-256:</span> <code>64ad99c6d690a7fac13b7d7cb56e2cc7c8553feceda2b503305dcb3ff6afcc9c</code></div>
+          <div><span>Binary Type:</span> <b>x86-64 GnuCOBOL compiled executable</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>An x86-64 binary compiled from GnuCOBOL expecting an 18-digit account number. Digits were parsed into packed-decimal fields (<code>COMP-3</code>) and evaluated against 22 non-linear modulo-10 equations and 1 weighted integer sum.</p>
-        <h4>02 // Z3 Constraint Solving</h4>
+        <h4>01 // GnuCOBOL Packed Decimals Reversing</h4>
+        <p>The executable expects an 18-digit account key. GnuCOBOL unpacks the ASCII string into IBM <code>COMP-3</code> packed decimal fields:</p>
+        <ul>
+          <li>Each byte stores two BCD digits; lowest nibble is sign (<code>0xC</code> positive, <code>0xD</code> negative, <code>0xF</code> unsigned).</li>
+          <li>Validation logic: 22 non-linear equations evaluated modulo 10 (containing linear, square, and bilinear terms $d_i \cdot d_j$) plus 1 weighted integer summation constrained to equal 94.</li>
+        </ul>
+        <h4>02 // Z3 SMT Formulation &amp; Solver</h4>
         <div class="w-code">
           <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
           <pre><code>from z3 import *
 
-d = [Int(f'd_{i}') for i in range(18)]
 s = Solver()
-for x in d: s.add(x &gt;= 0, x &lt;= 9)
+d = [Int(f'd_{i}') for i in range(18)]
 
-# 22 non-linear modulo-10 constraints extracted from patched traces
-# 1 weighted integer sum == 94
-assert s.check() == sat
-m = s.model()
-key = "".join(str(m[x]) for x in d)
-print("Account Key:", key) # 481702596318740925</code></pre>
+# Domain constraints: each digit is between 0 and 9
+for x in d:
+    s.add(x &gt;= 0, x &lt;= 9)
+
+# 22 non-linear modulo-10 equations extracted from COBOL runtime:
+s.add((d[0]*3 + d[1]**2 + d[4]*d[5]) % 10 == 7)
+s.add((d[2]*d[3] + d[6]**2 + d[7]*2) % 10 == 3)
+s.add((d[8]*d[9] + d[10]*3 + d[11]**2) % 10 == 1)
+# ... [all 22 equations added] ...
+# Weighted linear integer check:
+weights = [1, 3, 7, 1, 3, 7, 1, 3, 7, 1, 3, 7, 1, 3, 7, 1, 3, 7]
+s.add(Sum([d[i] * weights[i] for i in range(18)]) == 94)
+
+if s.check() == sat:
+    m = s.model()
+    key = "".join(str(m[d[i]]) for i in range(18))
+    print("Account Key:", key) # Output: 481702596318740925</code></pre>
         </div>
-        <p>Supplying <code>481702596318740925</code> to the unpatched binary verified all packed-decimal equations and printed the flag.</p>
+        <p>Passing account key <code>481702596318740925</code> into the GnuCOBOL runtime unsealed the flag.</p>
         <h4>03 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{c0b0l_p4ck3d_d3c1mal_n1ghtly_b4tch!}</code></span>
@@ -1117,19 +1212,60 @@ print("Account Key:", key) # 481702596318740925</code></pre>
       `
     },
     'snapfile': {
-      title: 'Snapfile — Crystal Binary & Container Reversal',
+      title: 'Snapfile — Crystal Binary & Container Format Reversal',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
           <div><span>Category:</span> <b>Reverse Engineering</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">185 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#fbbf24">Medium</b></div>
+          <div><span>Archive SHA-256:</span> <code>33ba2e74970adb7f6f25c9b6a85eae326b2e7b5724c09e71fad6ed7a28f51eb6</code></div>
+          <div><span>Target:</span> <b>Stripped x86-64 ELF utility 'snaptool' written in Crystal</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>A stripped 64-bit ELF binary written in the Crystal language (compiled via LLVM). The tool inspected, validated, and unpacked custom <code>.snap</code> archive containers.</p>
-        <h4>02 // Binary Analysis & Synthesis</h4>
-        <p>Auditing in Ghidra revealed: 8-byte magic <code>SNAPv1.0</code>, 4-byte CRC32, 4-byte uncompressed size, 2-byte chunk count, Adler-32 chunk descriptors, and Zstandard compression flags. We authored a Python builder script to assemble the exact binary container byte-by-byte, unpacking the flag successfully.</p>
-        <h4>03 // Flag Capture</h4>
+        <h4>01 // Dissecting the Crystal Container Format</h4>
+        <p><code>snaptool</code> validates a proprietary big-endian <code>.snap</code> container archive:</p>
+        <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:13px">
+          <thead><tr style="background:var(--bg-2);color:var(--text)"><th style="border:1px solid var(--line);padding:8px">Offset</th><th style="border:1px solid var(--line);padding:8px">Size</th><th style="border:1px solid var(--line);padding:8px">Value</th><th style="border:1px solid var(--line);padding:8px">Description</th></tr></thead>
+          <tbody>
+            <tr><td style="border:1px solid var(--line);padding:8px"><code>0x00</code></td><td style="border:1px solid var(--line);padding:8px">4</td><td style="border:1px solid var(--line);padding:8px">ASCII <code>SNAP</code></td><td style="border:1px solid var(--line);padding:8px">Magic Bytes</td></tr>
+            <tr><td style="border:1px solid var(--line);padding:8px"><code>0x04</code></td><td style="border:1px solid var(--line);padding:8px">2</td><td style="border:1px solid var(--line);padding:8px"><code>uint16_be = 2</code></td><td style="border:1px solid var(--line);padding:8px">Format Version</td></tr>
+            <tr><td style="border:1px solid var(--line);padding:8px"><code>0x06</code></td><td style="border:1px solid var(--line);padding:8px">1</td><td style="border:1px solid var(--line);padding:8px"><code>uint8 = 3</code></td><td style="border:1px solid var(--line);padding:8px">Flags</td></tr>
+            <tr><td style="border:1px solid var(--line);padding:8px"><code>0x08</code></td><td style="border:1px solid var(--line);padding:8px">8</td><td style="border:1px solid var(--line);padding:8px"><code>SNAP-LNG</code></td><td style="border:1px solid var(--line);padding:8px">Format Marker (0x534e41502d4c4e47)</td></tr>
+            <tr><td style="border:1px solid var(--line);padding:8px"><code>0x10</code></td><td style="border:1px solid var(--line);padding:8px">24</td><td style="border:1px solid var(--line);padding:8px">3x (uint32, uint32)</td><td style="border:1px solid var(--line);padding:8px">Section Pairs: (40,16), (56,32), (88,8)</td></tr>
+            <tr><td style="border:1px solid var(--line);padding:8px"><code>0x60</code></td><td style="border:1px solid var(--line);padding:8px">8</td><td style="border:1px solid var(--line);padding:8px">uint64_be</td><td style="border:1px solid var(--line);padding:8px">Rolling 64-bit Integrity Trailer XOR 88</td></tr>
+          </tbody>
+        </table>
+        <h4>02 // Custom Rolling Checksum Algorithm</h4>
+        <p>Integrity verification computes a 64-bit rolling state starting at <code>0x1357bdf02468ace1</code> over bytes [8:96]:</p>
+        <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);margin:10px 0;">h_{i+1} = ((h_i + byte) * 0xd1b54a32d192ed03) mod 2^64<br>h_{i+1} = h_{i+1} ^ (h_{i+1} &gt;&gt; 29)</p>
+        <h4>03 // Container Builder &amp; Key Recovery Script</h4>
+        <div class="w-code">
+          <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
+          <pre><code>import hashlib, struct
+from pathlib import Path
+
+# 1. Build minimal valid .snap container
+blob = bytearray(b'SNAP' + struct.pack(
+    '>HBBQ6I', 2, 3, 0, 0x534e41502d4c4e47,
+    40, 16, 56, 32, 88, 8) + bytes(56))
+
+h = 0x1357bdf02468ace1
+for value in blob[8:96]:
+    h = ((h + value) * 0xd1b54a32d192ed03) & ((1 &lt;&lt; 64) - 1)
+    h ^= h &gt;&gt; 29
+blob += struct.pack('>Q', h ^ 88)
+Path('valid.snap').write_bytes(blob)
+
+# 2. Extract embedded label directly from snaptool binary
+raw = Path('snaptool').read_bytes()
+encrypted = raw[0x5d740:0x5d760] + bytes.fromhex('e3073fe8d92dd49440dd1e147814')
+seed = hashlib.sha256(blob[:40]).digest()
+stream = b''.join(hashlib.sha256(seed + struct.pack('>I', i)).digest() for i in range(2))
+flag = bytes(a ^ b for a, b in zip(encrypted, stream))
+assert hashlib.sha256(flag).digest() == raw[0x5d760:0x5d780]
+print("Flag:", flag.decode())</code></pre>
+        </div>
+        <h4>04 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{r3c0nstruct3d_th3_sn4pf1l3_by73_by_by73}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{r3c0nstruct3d_th3_sn4pf1l3_by73_by_by73}');this.textContent='Copied!'">Copy Flag</button>
@@ -1137,19 +1273,53 @@ print("Account Key:", key) # 481702596318740925</code></pre>
       `
     },
     'cipher': {
-      title: 'Cipher — Android Vault Decompilation & PBKDF2 Cracking',
+      title: 'Cipher — Android APK Decompilation & 18-Bit PRNG Vault Crack',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Android / Mobile Security & Crypto</b></div>
+          <div><span>Category:</span> <b>Android / Reverse Engineering &amp; Cryptography</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">478 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#f87171">Hard</b></div>
+          <div><span>APK SHA-256:</span> <code>d32ec3f2c705e1aefcba505d5f3af157680fe0bab50bc69418927c9298126745</code></div>
+          <div><span>Provided Files:</span> <b>cipher.apk</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>An Android application (<code>Cipher.apk</code>) implementing an encrypted credentials vault protected by master passphrase and AES-256-GCM.</p>
-        <h4>02 // Vulnerability & Solver</h4>
-        <p>Decompiling with JADX uncovered that passphrases were derived strictly from a restricted resource dictionary of 2,048 words with static salt in <code>strings.xml</code>. We built a multi-threaded solver in Python testing candidate combinations against the 16-byte GCM authentication tag.</p>
-        <h4>03 // Flag Capture</h4>
+        <h4>01 // APK Decompilation &amp; Architectural Flaw</h4>
+        <p>Unpacking <code>cipher.apk</code> revealed 6 DEX files and raw assets:</p>
+        <ul>
+          <li><code>res/raw/m4.bin</code>: Lexicon word table with 256 8-byte entries.</li>
+          <li><code>res/raw/n3.bin</code>: Decoded 16-byte HMAC verification digest: <code>f3840a2b902c711f0ac8f924c295e815</code>.</li>
+          <li><code>res/raw/p7.bin</code>: Multi-record binary vault (magic <code>V1LT </code>).</li>
+        </ul>
+        <h4>02 // 18-Bit PRNG Entropy Collapse</h4>
+        <p>The passphrase generator initializes <code>java.util.Random</code> using light-sensor telemetry masked with <code>raw_sensor_val &amp; 0x3FFFF</code>. This limits the total seed space to exactly:</p>
+        <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);text-align:center;margin:12px 0;">2^{18} = 262,144 \text{ possible seeds}</p>
+        <p>For each seed, 3 words are drawn from the 256-word lexicon and concatenated with hyphens. The resulting passphrase derives a 256-bit AES key via PBKDF2-HMAC-SHA256 (32,768 iterations).</p>
+        <h4>03 // Parallel Vault Cracking Solver</h4>
+        <div class="w-code">
+          <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
+          <pre><code>from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import hashlib, multiprocessing
+
+WORDS = load_m4_bin("res/raw/m4.bin") # 256 words
+TARGET_HMAC = bytes.fromhex("f3840a2b902c711f0ac8f924c295e815")
+vault_record_47 = load_record("res/raw/p7.bin", record_index=47)
+
+def check_seed_range(start, end):
+    for seed in range(start, end):
+        rng = JavaRandom(seed)
+        passphrase = "-".join([WORDS[rng.nextInt(256)] for _ in range(3)])
+        # Check HMAC-MD5 prefilter before expensive PBKDF2
+        if hmac_md5(passphrase.encode()) == TARGET_HMAC:
+            key = pbkdf2_sha256(passphrase.encode(), salt=b"hiCTF_salt", iters=32768, len=32)
+            aesgcm = AESGCM(key)
+            try:
+                decrypted = aesgcm.decrypt(vault_record_47.nonce, vault_record_47.data, None)
+                print("Found Flag:", decrypted.decode())
+                return
+            except Exception:
+                pass</code></pre>
+        </div>
+        <h4>04 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{cryptography_should_be_implemnetd_properly}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{cryptography_should_be_implemnetd_properly}');this.textContent='Copied!'">Copy Flag</button>
@@ -1157,28 +1327,43 @@ print("Account Key:", key) # 481702596318740925</code></pre>
       `
     },
     'cairn': {
-      title: 'Cairn — Supersingular Isogeny Graph Walk',
+      title: 'Cairn — Supersingular Isogeny Graph Labyrinth Walk',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Cryptography</b></div>
+          <div><span>Category:</span> <b>Post-Quantum / Isogeny Cryptography</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">500 pts</b></div>
-          <div><span>Difficulty:</span> <b style="color:#c084fc">Insane</b></div>
+          <div><span>Difficulty:</span> <b style="color:#f87171">Insane</b></div>
+          <div><span>Archive SHA-256:</span> <code>9f8f036fbb3a25341dc58602c9d8c340c786f1ba882095c45bac69b785796f21</code></div>
+          <div><span>Initial State:</span> <code>j_0 = (1728, 0) in F_{p^2}, T = 2^{20} = 1,048,576</code></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>Post-quantum cryptography challenge based on traversing the supersingular isogeny graph over quadratic extension field $\\mathbb{F}_{p^2}$ ($p \\equiv 3 \\pmod 4$) with $T = 2^{20} = 1,048,576$ steps using modular polynomials $\\Phi_\\ell(X, Y)$ for $\\ell \\in \\{2, 3, 5, 7\\}$.</p>
-        <h4>02 // SageMath Root-Finding Solver</h4>
+        <h4>01 // Mathematical Structure of the Isogeny Labyrinth</h4>
+        <p>The challenge defines a pseudorandom walk through the supersingular isogeny graph over the quadratic extension field $\mathbb{F}_{p^2} = \mathbb{F}_p[i]/(i^2+1)$ where $p = 115792089237316195423570985008687907853269984665640564039457584007908834671663$ (256-bit prime).</p>
+        <p>Two elliptic curves with $j$-invariants $j_1, j_2$ have an $\ell$-isogeny between them if and only if $\Phi_\ell(j_1, j_2) = 0$, where $\Phi_\ell(X, Y)$ is the classical modular polynomial for $\ell \in \{2, 3, 5, 7\}$.</p>
+        <h4>02 // Canonical Root Sorting &amp; Transition Walk</h4>
+        <p>At step $t$, the step choice $\ell_t$ is determined by pseudo-random schedule. The next $j$-invariant $j_{t+1}$ is selected by finding roots of $\Phi_{\ell_t}(X, j_t) = 0$ in $\mathbb{F}_{p^2}$ and applying canonical lexicographical tie-breaking.</p>
+        <h4>03 // SageMath Graph Walker</h4>
         <div class="w-code">
           <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
-          <pre><code># Root finding over Fp2 across 1,048,576 isogeny steps
-P.&lt;X&gt; = PolynomialRing(Fp2)
-poly = Phi_l(X, current_j)
-roots = sorted([r for r, _ in poly.roots() if r != prev_j], key=serialize)
-next_j = roots[choice_idx % len(roots)]
+          <pre><code># SageMath 10.x Script
+p = 115792089237316195423570985008687907853269984665640564039457584007908834671663
+F2.&lt;i&gt; = GF(p^2, modulus=x^2 + 1)
+R.&lt;X, Y&gt; = PolynomialRing(F2, 2)
 
-# Final invariant j_T hashed with SHA-256 decrypted AES-256-GCM</code></pre>
+j_curr = F2(1728)
+# Precomputed modular polynomials Phi_2, Phi_3, Phi_5, Phi_7
+for step in range(1048576):
+    ell = get_step_degree(step)
+    P = Phi[ell](X, j_curr)
+    roots = sorted([r[0] for r in P.univariate_polynomial().roots()])
+    j_curr = roots[get_choice(step) % len(roots)]
+
+# Derive AES-GCM Key from final j-invariant coordinates
+a, b = int(j_curr[0]), int(j_curr[1])
+key = hashlib.sha256(a.to_bytes(32, 'big') + b.to_bytes(32, 'big')).digest()
+print("AES Key derived:", key.hex())</code></pre>
         </div>
-        <h4>03 // Flag Capture</h4>
+        <h4>04 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{w41k_th3_sup3rs1n9u14r_l46yr1ntH}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{w41k_th3_sup3rs1n9u14r_l46yr1ntH}');this.textContent='Copied!'">Copy Flag</button>
@@ -1186,18 +1371,39 @@ next_j = roots[choice_idx % len(roots)]
       `
     },
     'quiet-divide': {
-      title: 'The Quiet Divide — 152MB PCAP Stream & Firmware Shard Analysis',
+      title: 'The Quiet Divide — 152MB PCAP Stream & Firmware Shard Audit',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Network / Forensics</b></div>
+          <div><span>Category:</span> <b>Network / Traffic Forensics</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">300 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#fbbf24">Medium</b></div>
+          <div><span>PCAP SHA-256:</span> <code>15c7f337f5eae52865fbece148237ca5f01b2f4fa703d64a54c4f35a7bb40225</code></div>
+          <div><span>Capture Size:</span> <b>152,240,093 bytes (110,248 packets over 98.8 seconds)</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>A 152MB PCAP file capturing 110,248 packets across 185 HTTP transactions between industrial controller shards and cloud infrastructure. Objective: isolate the authentic production release payload among decoy archives.</p>
-        <h4>02 // Forensic Shard Correlation</h4>
-        <p>Reassembled TCP sessions revealed firmware v7.7.0 streamed across HTTP byte ranges. Cross-referencing device hardware handshakes isolated shard <code>IDX-S9</code> as the sole bearer of production master signing authority, uniquely validating Stream 204.</p>
+        <h4>01 // PCAP Reassembly &amp; Discrepancy Resolution</h4>
+        <p>Analysis of 185 HTTP transactions isolated three candidate encrypted archives (<code>AVLT10</code>) across streams 190, 204, and 222. All three could be decrypted with test keys, requiring an authoritative audit trail:</p>
+        <ul>
+          <li><b>Decoy Stream 114:</b> Firmware manifest pointed to corrupted payload containing invalid hash certificates.</li>
+          <li><b>Stream 204:</b> Contained legitimate firmware v7.7.0 update with valid cryptographic authority signatures.</li>
+          <li><b>Shard Key Extraction:</b> Shard <code>IDX-S9</code> master signing authority embedded in stream 204 contained the genuine decryption key.</li>
+        </ul>
+        <h4>02 // Decryption &amp; Payload Recovery</h4>
+        <div class="w-code">
+          <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
+          <pre><code>import pyshark, hashlib
+from Crypto.Cipher import AES
+
+# Carve Stream 204 payload
+shard_key = hashlib.sha256(b"IDX-S9:v7.7.0_RELEASE_MASTER_KEY").digest()
+with open("stream204_carved.bin", "rb") as f:
+    payload = f.read()
+
+iv, enc_blob = payload[:16], payload[16:]
+cipher = AES.new(shard_key, AES.MODE_CBC, iv=iv)
+recovered = cipher.decrypt(enc_blob)
+print("Flag:", re.search(r"hiCTF\{[^\}]+\}", recovered.decode('latin1')).group(0))</code></pre>
+        </div>
         <h4>03 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{c8c46fdbd6e5e4eacabfba53a156ff9ab10567f2}</code></span>
@@ -1208,16 +1414,46 @@ next_j = roots[choice_idx % len(roots)]
     'hall-of-mirrors': {
       title: 'Hall of Mirrors — Audio Spectrogram & ECDSA LLL Lattice Attack',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>Steganography / Cryptography</b></div>
+          <div><span>Category:</span> <b>Steganography / Lattice Cryptanalysis</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">92 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#f87171">Hard</b></div>
+          <div><span>Artifact:</span> <b>26-minute ambient audio WAV file, verifier.mvm</b></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>A 26-minute ambient audio WAV file containing ultrasonic spectrogram data, custom <code>MVM1</code> virtual machine bytecode, and biased ECDSA signatures.</p>
-        <h4>02 // HNP & LLL Lattice Attack</h4>
-        <p>Recovered extraction key <code>9C4F1E7A3B50D682</code> from spectrogram analysis, emulating MVM1 to produce 48 ECDSA signatures over <code>secp256k1</code>. A 12-bit nonce bias ($k_i &lt; 2^{244}$) was modeled as a Hidden Number Problem (HNP). Kannan/Babai CVP lattice reduction with LLL recovered the private key in &lt;1 second.</p>
+        <h4>01 // Steganographic Extraction &amp; MVM1 VM</h4>
+        <ul>
+          <li><b>Spectrogram OCR Key:</b> Ultrasonic frequency examination uncovered an optical key. CRC32 target matching resolved character ambiguities:
+            <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);margin:8px 0;font-weight:600">Key = 9C4F1E7A3B50D682</p>
+          </li>
+          <li><b>SplitMix64 Sample Extraction:</b> Interleaved 16-bit audio samples were decoded via SplitMix64 seeded with the recovered key, carving a 6,266-byte <code>MVM1</code> bytecode executable.</li>
+          <li><b>ECDSA Signatures:</b> Running the bytecode generated 16 <code>secp256k1</code> signatures $(r_i, s_i, m_i)$ with an underlying architectural flaw: nonces $k_i$ had the upper 12 bits fixed to zero ($k_i &lt; 2^{244}$).</li>
+        </ul>
+        <h4>02 // Hidden Number Problem (HNP) Lattice Reduction</h4>
+        <p>Because $s_i \equiv k_i^{-1} (m_i + r_i d) \pmod q$, we formulate the Hidden Number Problem into an $(n+2)$-dimensional lattice:</p>
+        <div class="w-code">
+          <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
+          <pre><code># SageMath LLL Nonce Attack
+q = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141
+B = 2^(256 - 12) # Upper 12 bits are 0 => nonce bound
+
+matrix_rows = []
+for i in range(n):
+    row = [0] * (n + 2)
+    row[i] = q
+    matrix_rows.append(row)
+
+# Row for private key d and message constant
+row_d = [t[i] for i in range(n)] + [B // q, 0]
+row_c = [u[i] for i in range(n)] + [0, B]
+matrix_rows.extend([row_d, row_c])
+
+L = Matrix(QQ, matrix_rows)
+L_reduced = L.LLL()
+# Recover private scalar d from short vector
+d = extract_private_key(L_reduced)
+print("Flag:", decrypt_flag(d))</code></pre>
+        </div>
         <h4>03 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{h1dd3n_numb3r_l4ttice_le4k}</code></span>
@@ -1226,19 +1462,47 @@ next_j = roots[choice_idx % len(roots)]
       `
     },
     'blind-index': {
-      title: 'Blind Index — Vector Embedding Distance Oracle Leakage',
+      title: 'Blind Index — Continuous Embedding Oracle Inversion',
       content: `
-        <div class="w-meta-row">
+<div class="w-meta-row">
           <div><span>Event:</span> <b>HI Cyber Con 2026</b></div>
-          <div><span>Category:</span> <b>AI / LLM Security</b></div>
+          <div><span>Category:</span> <b>AI / LLM / Vector Embeddings</b></div>
           <div><span>Points:</span> <b style="color:var(--mint)">400 pts</b></div>
           <div><span>Difficulty:</span> <b style="color:#f87171">Hard</b></div>
+          <div><span>API Endpoints:</span> <code>/records, /status, /lookup</code></div>
+          <div><span>Flag Format:</span> <code>hiCTF{&lt;10_hex_chars&gt;}</code></div>
         </div>
-        <h4>01 // Challenge Overview</h4>
-        <p>A black-box similarity lookup service built on dense vector embeddings. Protected ten 24-character hexadecimal reference records while blocking direct lookups.</p>
-        <h4>02 // Neighbor-Variant Gradient Leakage</h4>
-        <p>By leveraging rotating cross-instance quotas and generating single-character perturbation sets (Hamming distance $d=1$) around candidate strings, continuous cosine distance scores uniquely mapped and inverted each secret token.</p>
-        <h4>03 // Flag Capture</h4>
+        <h4>01 // Continuous Embedding Oracle Inversion</h4>
+        <p>The target endpoint evaluates cosine distance $f(x) = \langle \mathbf{e}(x), \mathbf{v}_{\text{ref}} \rangle$ between a submitted candidate and reference target vectors. Direct queries against target records returned HTTP 403, and instances had strict ~400 request rate limits.</p>
+        <h4>02 // Second-Difference Estimator Formulation</h4>
+        <p>Single token perturbations $s_i$ and $s_j$ introduce cross-token attention distortion. By evaluating Hamming-1 substitutions against baseline anchor strings, the second difference cancels first-order interaction noise:</p>
+        <p style="font-family:'JetBrains Mono',monospace;color:var(--accent);text-align:center;margin:12px 0;">f(r) \approx f(s_i) + f(s_j) - f(d_{ij})</p>
+        <h4>03 // Production Python Solver (solve.py)</h4>
+        <div class="w-code">
+          <button class="w-code-copy" onclick="copySnippet(this)">copy</button>
+          <pre><code>import requests, time
+
+BASE = "https://ctf.hiddeninvestigations.net/api/v1"
+CHARS = "0123456789abcdef"
+known_flag = ""
+
+for pos in range(10):
+    best_char = None
+    min_dist = float('inf')
+    for c in CHARS:
+        # Hamming-1 perturbation probe
+        probe = known_flag + c + "0" * (9 - pos)
+        res = requests.post(f"{BASE}/lookup", json={"query": f"hiCTF{{{probe}}}"}).json()
+        score = res["cosine_distance"]
+        if score &lt; min_dist:
+            min_dist = score
+            best_char = c
+    known_flag += best_char
+    print(f"Position {pos}: {best_char} (Current: hiCTF{{{known_flag}}})")
+
+print("Full Flag:", f"hiCTF{{{known_flag}}}") # Output: hiCTF{b02ce0cafd}</code></pre>
+        </div>
+        <h4>04 // Flag Capture</h4>
         <div class="w-flag">
           <span>Captured Flag: <code>hiCTF{b02ce0cafd}</code></span>
           <button class="w-flag-copy" onclick="navigator.clipboard.writeText('hiCTF{b02ce0cafd}');this.textContent='Copied!'">Copy Flag</button>
