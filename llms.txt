@@ -1,0 +1,58 @@
+# MD Rakib Hasan Apon
+
+> Cybersecurity Enthusiast, Competitive CTF Player (Team NullX), and Full-Stack App Developer from Dhaka, Bangladesh. Studying Computer Science & Engineering at Daffodil International University (DIU).
+
+## Summary
+
+MD Rakib Hasan Apon is a cybersecurity practitioner and software engineer who combines offensive security insight with full-stack development. He specializes in web security, network defense, penetration testing, competitive Capture The Flag (CTF) challenges, and developing secure web and mobile applications.
+
+- **Location:** Dhaka, Bangladesh
+- **Education:** B.Sc. in Computer Science & Engineering, Daffodil International University (DIU)
+- **Competitive CTF Team:** Elite Member, Team NullX
+- **Website:** https://mdrakibhasanapon.vercel.app/
+- **GitHub:** https://github.com/mdrakibhasanapon
+- **Email:** mdrakibhasanapon.cse@gmail.com
+
+---
+
+## Core Focus Areas
+
+- **Cybersecurity & Ethical Hacking:** Web application security, vulnerability assessment, Linux systems hardening, network security, AI & Agentic AI security.
+- **Competitive Capture The Flag (CTF):** Web exploitation, cryptography, digital forensics, OSINT, reverse engineering, and threat intelligence.
+- **Full-Stack Software Development:** Designing, architecting, and deploying secure web and mobile applications with modern frontend frameworks, backend APIs, and database engineering.
+
+---
+
+## Major Achievements & Competitions
+
+- **Hi Cyber Con 2026 International CTF (Oct 30 – Nov 1, 2026):**
+  - **Rank:** 2nd in Bangladesh, 14th Globally out of 1,119 international teams.
+  - **Division:** Agentic AI Division — Solved 67 of 69 challenges (4,359 points, 14th of 396).
+  - **Team:** Team NullX.
+  - **Certificate ID:** `HICC26-FR14-KEHR-CVS3-RK7G` (Verified by Hidden Investigations at cert.hiddeninvestigations.net/verify).
+- **BCS CTF 2026 (Sep 25 – 27, 2026):**
+  - **Rank:** 21st Globally (Team).
+  - **Duration:** 48-hour continuous national & international cybersecurity competition.
+  - **Organizer:** Bangladesh Computer Society (BCS) ICT Fest 2026.
+  - **Certificate ID:** `BCS-CTF-2026-p8lgGLDo2zMjLvas` (ctf.bcsictfest.com).
+
+---
+
+## Skills & Technologies
+
+- **Security & Tools:** Burp Suite, Nmap, Wireshark, Metasploit, Ghidra, Linux (Kali, Ubuntu, Arch), Docker, Git.
+- **Programming & Scripting:** Python, JavaScript, TypeScript, C, C++, Bash/Shell.
+- **Web & Mobile Engineering:** React, Node.js, Express, REST APIs, HTML5, CSS3, Tailwind CSS, Responsive Design.
+- **Databases:** PostgreSQL, MySQL, MongoDB, Firebase.
+
+---
+
+## Site Navigation & Resources
+
+- [Home](https://mdrakibhasanapon.vercel.app/): Overview of MD Rakib Hasan Apon's profile, roles, and highlights.
+- [About](https://mdrakibhasanapon.vercel.app/about): Background, philosophy, interactive terminal, and journey into cybersecurity.
+- [Work & Skills](https://mdrakibhasanapon.vercel.app/work): Deep dive into core competencies — cybersecurity, CTFs, and full-stack software development.
+- [Achievements](https://mdrakibhasanapon.vercel.app/achievements): Detailed breakdown of Hi Cyber Con 2026 and BCS CTF 2026 performance with verifiable certificates.
+- [Education](https://mdrakibhasanapon.vercel.app/education): Academic background at Daffodil International University and milestones with Team NullX.
+- [Contact](https://mdrakibhasanapon.vercel.app/contact): Direct email and GitHub links to collaborate or connect.
+- [Sitemap](https://mdrakibhasanapon.vercel.app/sitemap.xml): XML sitemap listing all site URLs for crawlers and search engines.
