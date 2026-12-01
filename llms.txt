@@ -74,3 +74,17 @@ Full interactive solutions and exploit scripts are published at [https://mdrakib
 - [CTF Writeups](https://mdrakibhasanapon.vercel.app/writeups): In-depth exploit walkthroughs, proof-of-concept exploit scripts, and flag capture analysis.
 - [Contact](https://mdrakibhasanapon.vercel.app/contact): Direct email and GitHub links to collaborate or connect.
 - [Sitemap](https://mdrakibhasanapon.vercel.app/sitemap.xml): XML sitemap listing all site URLs for crawlers and search engines.
+
+## Direct Writeup Permalinks
+
+- [ChronoGrind — RSW96 Time-Lock Puzzle Acceleration](https://mdrakibhasanapon.vercel.app/writeups/chronogrind)
+- [Last Execution — EXE-9 64-bit VM Architecture](https://mdrakibhasanapon.vercel.app/writeups/last-execution)
+- [Obfuscated Flow — Control-Flow Flattening & DLog](https://mdrakibhasanapon.vercel.app/writeups/obfuscated-flow)
+- [Night Batch — GnuCOBOL COMP-3 & Z3 SMT](https://mdrakibhasanapon.vercel.app/writeups/night-batch)
+- [Snapfile — Crystal Binary & Container Format](https://mdrakibhasanapon.vercel.app/writeups/snapfile)
+- [Cipher — Android APK & 18-Bit PRNG Vault Crack](https://mdrakibhasanapon.vercel.app/writeups/cipher)
+- [Cairn — Supersingular Isogeny Graph Labyrinth](https://mdrakibhasanapon.vercel.app/writeups/cairn)
+- [The Quiet Divide — 152MB PCAP Stream Audit](https://mdrakibhasanapon.vercel.app/writeups/quiet-divide)
+- [Hall of Mirrors — Spectrogram & ECDSA LLL Attack](https://mdrakibhasanapon.vercel.app/writeups/hall-of-mirrors)
+- [Blind Index — Embedding Distance Oracle Inversion](https://mdrakibhasanapon.vercel.app/writeups/blind-index)
+- [Security Policy (RFC 9116)](https://mdrakibhasanapon.vercel.app/.well-known/security.txt)

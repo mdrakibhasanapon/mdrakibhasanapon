@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Redirecting...</title>
-  <script>
-    (function(){
-      var p = window.location.pathname;
-      var base = p.startsWith('/portfolio') ? '/portfolio' : '';
-      var match = p.match(/\/(home|about|work|achievements|education|contact)\/?$/i);
-      if (match) {
-        window.location.replace(base + '/' + match[1].toLowerCase());
-      } else {
-        window.location.replace(base + '/');
-      }
-    })();
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 — Page Not Found | MD Rakib Hasan Apon</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme-init.js"></script>
+<script src="/404.js"></script>
 </head>
 <body>
+<main class="w-article-wrap">
+  <div class="contact-box">
+    <p class="eyebrow">404_not_found</p>
+    <h2>Route not found.</h2>
+    <p>The path you requested does not exist on this host. Return to the main portfolio or browse the CTF writeups.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="/">Return Home</a>
+      <a class="btn btn-ghost" href="/writeups">Browse Writeups</a>
+    </div>
+  </div>
+</main>
 </body>
 </html>
