@@ -331,7 +331,10 @@
 
   function openWriteup(id) {
     var data = writeupData[id];
-    if (!data || !wModal) return;
+    if (!data || !wModal) {
+      if (id) window.location.href = '/writeups/' + id;
+      return;
+    }
     wModalTitle.textContent = data.title;
     if (wModalPermalink) wModalPermalink.href = data.url;
     wModalBody.innerHTML = data.content;
