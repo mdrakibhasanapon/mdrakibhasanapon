@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log Analysis — PBKDF2-HMAC-SHA256 Digest Comparison | CyberDrill 2026 CTF Writeup — MD Rakib Hasan Apon</title>
+<meta name="description" content="CyberDrill 2026 Log Analysis writeup: reversing Log Analysis.exe to extract salt &#x27;1234567890asdfgh&#x27; and 19 PBKDF2-HMAC-SHA256 digests, isolating outlier 122.252.225.208-POST.">
+<meta name="author" content="MD Rakib Hasan Apon">
+<link rel="canonical" href="https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-log-analysis">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MD Rakib Hasan Apon">
+<meta property="og:title" content="Log Analysis — PBKDF2-HMAC-SHA256 Digest Comparison | CyberDrill 2026 CTF Writeup — MD Rakib Hasan Apon">
+<meta property="og:description" content="CyberDrill 2026 Log Analysis writeup: reversing Log Analysis.exe to extract salt &#x27;1234567890asdfgh&#x27; and 19 PBKDF2-HMAC-SHA256 digests, isolating outlier 122.252.225.208-POST.">
+<meta property="og:url" content="https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-log-analysis">
+<meta property="og:image" content="https://mdrakibhasanapon.vercel.app/apon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Log Analysis — PBKDF2-HMAC-SHA256 Digest Comparison | CyberDrill 2026 CTF Writeup — MD Rakib Hasan Apon">
+<meta name="twitter:description" content="CyberDrill 2026 Log Analysis writeup: reversing Log Analysis.exe to extract salt &#x27;1234567890asdfgh&#x27; and 19 PBKDF2-HMAC-SHA256 digests, isolating outlier 122.252.225.208-POST.">
+<meta name="twitter:image" content="https://mdrakibhasanapon.vercel.app/apon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<link rel="stylesheet" href="/styles.css">
+<script src="/theme-init.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Log Analysis — PBKDF2-HMAC-SHA256 Digest Comparison",
+  "description": "CyberDrill 2026 Log Analysis writeup: reversing Log Analysis.exe to extract salt '1234567890asdfgh' and 19 PBKDF2-HMAC-SHA256 digests, isolating outlier 122.252.225.208-POST.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "author": {
+    "@type": "Person",
+    "name": "MD Rakib Hasan Apon",
+    "url": "https://mdrakibhasanapon.vercel.app/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "MD Rakib Hasan Apon",
+    "url": "https://mdrakibhasanapon.vercel.app/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-log-analysis"
+  },
+  "keywords": "CyberDrill 2026, CTF Writeup, Reverse Engineering, PBKDF2-SHA256, Log Forensics, PE32+ Reversing, SHA-1, CyberDrill 2026",
+  "image": "https://mdrakibhasanapon.vercel.app/apon.jpg"
+}
+</script>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="logo">Rakib<span>@</span>NullX-D:~$</a>
+    <div class="links" id="links">
+      <a href="/home">Home</a>
+      <a href="/about">About</a>
+      <a href="/work">What I do</a>
+      <a href="/achievements">Achievements</a>
+      <a href="/education">Education</a>
+      <a href="/writeups">Writeups</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-r">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">Menu</button>
+    </div>
+  </div>
+</nav>
+
+<main class="w-article-wrap">
+  <div class="w-breadcrumb">
+    <a href="/">Home</a>
+    <span>/</span>
+    <a href="/writeups">Writeups</a>
+    <span>/</span>
+    <span>Log Analysis</span>
+  </div>
+  <article class="w-article">
+    <h1>Log Analysis — Binary Digest Verification &amp; Outlier Request</h1>
+    <div class="w-meta-row">
+          <div><span>Event:</span> <b>CyberDrill 2026</b></div>
+          <div><span>Category:</span> <b>Reverse Engineering</b></div>
+          <div><span>Status:</span> <b style="color:var(--mint)">Solved</b></div>
+          <div><span>Files:</span> <b>Log Analysis.exe, access.log (999 lines)</b></div>
+        </div>
+        <h4>01 // Binary &amp; Hash Extraction</h4>
+        <ul>
+          <li><code>extract_ip_method</code> parses each line in <code>access.log</code> into <code>&lt;IP&gt;-&lt;METHOD&gt;</code>, yielding 20 unique pairs.</li>
+          <li><code>hashify</code> derives a 32-byte <code>PBKDF2-HMAC-SHA256</code> key (100,000 iterations) using the 16-byte salt at <code>0x406005</code> (<code>1234567890asdfgh</code>) and compares against 19 hardcoded digests at <code>0x405020</code> (offset <code>0x3a20</code>), while <code>main</code> ignores the return value.</li>
+        </ul>
+        <h4>02 // Outlier Identification</h4>
+        <p>Evaluating all 20 unique pairs matched 19 digests and isolated 1 non-matching malicious request:</p>
+        <ul>
+          <li><code>secret_salt</code>: <code>1234567890asdfgh</code></li>
+          <li><code>malicious_request</code>: <code>122.252.225.208-POST</code></li>
+          <li><code>SHA1("1234567890asdfgh" + "122.252.225.208-POST")</code> = <code>5eda63865e37fc06e5a10d527bac35787a976d2d</code></li>
+        </ul>
+        <h4>03 // Flag Capture</h4>
+        <div class="w-flag">
+          <span>Captured Flag: <code>NCD2026{5eda63865e37fc06e5a10d527bac35787a976d2d}</code></span>
+          <button class="w-flag-copy" type="button" data-copy-flag="NCD2026{5eda63865e37fc06e5a10d527bac35787a976d2d}">Copy Flag</button>
+        </div>
+  </article>
+  <nav class="w-article-nav" aria-label="Writeup pagination">
+    <a href="/writeups/cyberdrill-scrambled-image">← Scrambled Image</a>
+    <a href="/writeups/cyberdrill-four-breadcrumbs">The Four Breadcrumbs →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 MD Rakib Hasan Apon</span>
+    <div class="foot-links">
+      <a href="/.well-known/security.txt">security.txt</a>
+      <span>·</span>
+      <a href="/llms.txt">llms.txt</a>
+      <span>·</span>
+      <a href="/sitemap.xml">sitemap</a>
+      <span>·</span>
+      <span class="mono">Built in Dhaka · stay curious, stay ethical</span>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script defer src="/app.js"></script>
+</body>
+</html>

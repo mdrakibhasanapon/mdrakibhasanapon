@@ -263,15 +263,15 @@
     <div class="writeups-header reveal">
       <div>
         <p class="eyebrow">05_ctf_writeups</p>
-        <h2 class="sec-title">HI Cyber Con 2026 CTF Writeups.</h2>
-        <p class="sec-sub" style="margin-bottom:0">10 complete technical solutions &amp; exploit walkthroughs across Cryptography, Reverse Engineering, Android, Forensics, and AI.</p>
+        <h2 class="sec-title">CTF Writeups &amp; Security Research.</h2>
+        <p class="sec-sub" style="margin-bottom:0">18 technical walkthroughs across HI Cyber Con 2026 &amp; CyberDrill 2026 — Reverse Engineering, Cryptography, Email Forensics, Android, and AI/LLM.</p>
       </div>
       <div class="filter-bar" id="writeupFilters">
-        <button class="filter-btn active" type="button" data-filter="all">All (10)</button>
-        <button class="filter-btn" type="button" data-filter="rev">Reverse Engineering (4)</button>
+        <button class="filter-btn active" type="button" data-filter="all">All (18)</button>
+        <button class="filter-btn" type="button" data-filter="rev">Reverse Engineering (11)</button>
         <button class="filter-btn" type="button" data-filter="crypto">Cryptography (3)</button>
+        <button class="filter-btn" type="button" data-filter="forensics">Network &amp; Forensics (2)</button>
         <button class="filter-btn" type="button" data-filter="mobile">Android Security (1)</button>
-        <button class="filter-btn" type="button" data-filter="forensics">Network &amp; Forensics (1)</button>
         <button class="filter-btn" type="button" data-filter="ai">AI / LLM (1)</button>
       </div>
     </div>
@@ -581,6 +581,253 @@
           <div class="w-actions">
             <a class="w-permalink" href="/writeups/blind-index" title="Open full standalone writeup page">Page ↗</a>
             <button class="w-btn" type="button" data-writeup="blind-index">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 11. CustomEncryptionAlgorithm -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Solved</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-custom-encryption">CustomEncryptionAlgorithm — PE32+ Bit-Rotation Cipher</a></h3>
+        <p class="w-desc">Reversed a Windows PE32+ x86-64 binary with intact DWARF symbols. Extracted the 17-byte XOR-masked key (cyber_drill_delta) and inverted the per-byte XOR, affine offset, and rotl8 cipher across 499 lines of key.txt.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>PE32+ Disassembly</span> <i>→</i> <span>XOR 0x5a Key Unmask</span> <i>→</i> <span>Invert rotl8 + Affine</span> <i>→</i> <span>Line 328 Flag</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">PE32+ Reversing</span>
+            <span class="w-tag">Bit Rotation</span>
+            <span class="w-tag">XOR Key</span>
+            <span class="w-tag">Custom Cipher</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-custom-encryption" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-custom-encryption">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 12. Scattered Image -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Solved</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-scattered-image">Scattered Image — C++ Segments &amp; PNG Reconstruction</a></h3>
+        <p class="w-desc">Reversed a C++ Windows executable splitting an encoded PNG across four Segment classes in .rdata. Inverted segment-specific bit rotations (rotl8/rotr8) and Base64 layers to reconstruct the 418×28 RGBA PNG containing the flag.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>.rdata 4x Base64</span> <i>→</i> <span>Inverse rotl8/rotr8</span> <i>→</i> <span>2,644B Base64 PNG</span> <i>→</i> <span>418×28 RGBA Flag</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">PE32+ C++</span>
+            <span class="w-tag">Base64</span>
+            <span class="w-tag">Bit Rotation</span>
+            <span class="w-tag">PNG Reconstruction</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-scattered-image" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-scattered-image">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 13. Scrambled Image -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Solved</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-scrambled-image">Scrambled Image — SplitMix64 &amp; Fisher–Yates Pixel Shuffle</a></h3>
+        <p class="w-desc">Reversed fixJpegPixels which computed an unscrambled pixel buffer in memory without writing to disk. Re-implemented the SplitMix64 PRNG (seed 0x1337cafe) and Fisher–Yates shuffle across 199,717 pixels to recover the flag banner.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>fixJpegPixels()</span> <i>→</i> <span>SplitMix64 (0x1337cafe)</span> <i>→</i> <span>Fisher–Yates Perm</span> <i>→</i> <span>199,717px Unscrambled</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">SplitMix64</span>
+            <span class="w-tag">Fisher-Yates</span>
+            <span class="w-tag">Image Reversing</span>
+            <span class="w-tag">PRNG</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-scrambled-image" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-scrambled-image">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 14. Log Analysis -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Solved</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-log-analysis">Log Analysis — PBKDF2-HMAC-SHA256 Digest Comparison</a></h3>
+        <p class="w-desc">Reversed Log Analysis.exe to extract the hardcoded .rdata salt and 19 PBKDF2-HMAC-SHA256 (100k iterations) digests from .data. Tested all 20 unique &lt;IP&gt;-&lt;METHOD&gt; pairs in access.log to isolate the malicious outlier.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>access.log (20 pairs)</span> <i>→</i> <span>PBKDF2 Salt (.rdata)</span> <i>→</i> <span>19 Digests (.data)</span> <i>→</i> <span>Outlier SHA-1 Flag</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">PBKDF2-SHA256</span>
+            <span class="w-tag">Log Forensics</span>
+            <span class="w-tag">PE32+ Reversing</span>
+            <span class="w-tag">SHA-1</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-log-analysis" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-log-analysis">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 15. The Four Breadcrumbs -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Solved</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-four-breadcrumbs">The Four Breadcrumbs — Stripped ELF String Assembly</a></h3>
+        <p class="w-desc">Analyzed a stripped 64-bit Linux ELF binary (A0_breadcrumbs) to locate indexed flag fragments ([00]–[02]) and verified archive restoration against the runtime check.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Stripped ELF64</span> <i>→</i> <span>Indexed Fragments</span> <i>→</i> <span>Runtime Check</span> <i>→</i> <span>ARCHIVE RESTORED</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">ELF64</span>
+            <span class="w-tag">Strings Analysis</span>
+            <span class="w-tag">Linux Reversing</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-four-breadcrumbs" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-four-breadcrumbs">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 16. The One-Eyed Mask -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Solved</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-one-eyed-mask">The One-Eyed Mask — .rodata Single-Byte XOR</a></h3>
+        <p class="w-desc">Dumped .rodata from stripped 64-bit Linux ELF A0_5_one_eyed_mask, locating the 0x5a (&#x27;Z&#x27;) single-byte mask at 0x402020 and unmasking the 32-byte secret at 0x402040.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>ELF64 .rodata Dump</span> <i>→</i> <span>0x5a (&#x27;Z&#x27;) Mask</span> <i>→</i> <span>32B XOR Decode</span> <i>→</i> <span>MASK REMOVED</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">ELF64</span>
+            <span class="w-tag">.rodata</span>
+            <span class="w-tag">XOR</span>
+            <span class="w-tag">Linux Reversing</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-one-eyed-mask" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-one-eyed-mask">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 17. Email Security (Stages 1–5) -->
+      <article class="writeup-card reveal" data-category="forensics">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#f472b6"></span> CyberDrill 2026 · MISC / Email Security</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">5 Stages</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-email-security">Email Security (Stages 1–5) — Header &amp; Smuggling Forensics</a></h3>
+        <p class="w-desc">Investigated a 5-stage phishing and invoice-fraud incident (INV-99281): traced Received &amp; X-Forwarded-For headers, caught a homoglyph Reply-To domain, decoded nested Base64 MIME tracking links, and extracted an HTML smuggling payload.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Received Relay</span> <i>→</i> <span>X-Forwarded-For</span> <i>→</i> <span>Homoglyph Reply-To</span> <i>→</i> <span>Base64 MIME</span> <i>→</i> <span>HTML Smuggling</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">Email Forensics</span>
+            <span class="w-tag">SMTP Headers</span>
+            <span class="w-tag">HTML Smuggling</span>
+            <span class="w-tag">MIME Base64</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-email-security" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-email-security">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 18. Word List & HTML Output -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> CyberDrill 2026 · Reverse Engineering (Research)</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">Partial</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cyberdrill-partial-re">Word List &amp; HTML Output — Reversed Internals (Partial)</a></h3>
+        <p class="w-desc">Documented reverse-engineering findings for two partial challenges: recovered line transforms &amp; word sequence in Certain Words.exe, and extracted XOR salt plus transform_string + 100k PBKDF2-SHA256 logic from Html Output.exe.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Certain Words.exe</span> <i>→</i> <span>Line Reordering</span> <i>→</i> <span>Html Output.exe</span> <i>→</i> <span>PBKDF2-SHA256 Hash</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">PE32+ Reversing</span>
+            <span class="w-tag">PBKDF2-SHA256</span>
+            <span class="w-tag">XOR Salt</span>
+            <span class="w-tag">Research Notes</span>
+            <span class="w-tag">CyberDrill 2026</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cyberdrill-partial-re" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cyberdrill-partial-re">
               Read Solution
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
