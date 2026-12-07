@@ -365,7 +365,8 @@
 
   // writeup category filtering
   var filterBtns = document.querySelectorAll('#writeupFilters .filter-btn');
-  var writeupCards = document.querySelectorAll('#writeupGrid .writeup-card');
+  var writeupGroups = document.querySelectorAll('#writeups .w-group');
+  var writeupCards = document.querySelectorAll('#writeups .writeup-card');
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       filterBtns.forEach(function (b) { b.classList.remove('active'); });
@@ -377,6 +378,13 @@
         } else {
           card.style.display = 'none';
         }
+      });
+      writeupGroups.forEach(function (group) {
+        var hasVisible = false;
+        group.querySelectorAll('.writeup-card').forEach(function (c) {
+          if (c.style.display !== 'none') hasVisible = true;
+        });
+        group.style.display = hasVisible ? 'block' : 'none';
       });
     });
   });
