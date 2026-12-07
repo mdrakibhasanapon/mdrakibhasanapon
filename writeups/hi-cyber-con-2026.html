@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HI Cyber Con 2026 CTF Writeup (CyberCon 2026) — All 10 Solutions | MD Rakib Hasan Apon</title>
+<meta name="description" content="Complete HI Cyber Con 2026 (CyberCon CTF 2026) writeup collection by MD Rakib Hasan Apon (Team NullX, #2 Bangladesh, #14 Global): ChronoGrind, Last Execution, Obfuscated Flow, Night Batch, Snapfile, Cipher, Cairn, The Quiet Divide, Hall of Mirrors, and Blind Index.">
+<meta name="author" content="MD Rakib Hasan Apon">
+<link rel="canonical" href="https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MD Rakib Hasan Apon">
+<meta property="og:title" content="HI Cyber Con 2026 CTF Writeup (CyberCon 2026) — All 10 Solutions | MD Rakib Hasan Apon">
+<meta property="og:description" content="Complete HI Cyber Con 2026 (CyberCon CTF 2026) writeup collection by MD Rakib Hasan Apon (Team NullX, #2 Bangladesh, #14 Global): ChronoGrind, Last Execution, Obfuscated Flow, Night Batch, Snapfile, Cipher, Cairn, The Quiet Divide, Hall of Mirrors, and Blind Index.">
+<meta property="og:url" content="https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026">
+<meta property="og:image" content="https://mdrakibhasanapon.vercel.app/apon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HI Cyber Con 2026 CTF Writeup (CyberCon 2026) — All 10 Solutions | MD Rakib Hasan Apon">
+<meta name="twitter:description" content="Complete HI Cyber Con 2026 (CyberCon CTF 2026) writeup collection by MD Rakib Hasan Apon (Team NullX, #2 Bangladesh, #14 Global): ChronoGrind, Last Execution, Obfuscated Flow, Night Batch, Snapfile, Cipher, Cairn, The Quiet Divide, Hall of Mirrors, and Blind Index.">
+<meta name="twitter:image" content="https://mdrakibhasanapon.vercel.app/apon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<link rel="stylesheet" href="/styles.css?v=20261207d">
+<script src="/theme-init.js?v=20261207d"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026",
+      "url": "https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026",
+      "name": "HI Cyber Con 2026 CTF Writeup (CyberCon 2026) — All 10 Solutions | MD Rakib Hasan Apon",
+      "description": "Complete HI Cyber Con 2026 (CyberCon CTF 2026) writeup collection by MD Rakib Hasan Apon (Team NullX, #2 Bangladesh, #14 Global): ChronoGrind, Last Execution, Obfuscated Flow, Night Batch, Snapfile, Cipher, Cairn, The Quiet Divide, Hall of Mirrors, and Blind Index.",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "name": "MD Rakib Hasan Apon",
+        "url": "https://mdrakibhasanapon.vercel.app/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 10,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/chronogrind",
+            "name": "ChronoGrind — RSW96 Time-Lock Puzzle Acceleration"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/last-execution",
+            "name": "Last Execution — EXE-9 64-bit VM Architecture"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/obfuscated-flow",
+            "name": "Obfuscated Flow — Control-Flow Flattening & DLog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/night-batch",
+            "name": "Night Batch — GnuCOBOL COMP-3 & Z3 SMT"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/snapfile",
+            "name": "Snapfile — Crystal Binary & Container Format"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/cipher",
+            "name": "Cipher — Android APK & 18-Bit PRNG Vault Crack"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/cairn",
+            "name": "Cairn — Supersingular Isogeny Graph Labyrinth"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/quiet-divide",
+            "name": "The Quiet Divide — 152MB PCAP Stream Audit"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/hall-of-mirrors",
+            "name": "Hall of Mirrors — Spectrogram & ECDSA LLL Attack"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://mdrakibhasanapon.vercel.app/writeups/blind-index",
+            "name": "Blind Index — Embedding Distance Oracle Inversion"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mdrakibhasanapon.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writeups",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HI Cyber Con 2026",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas>
+<div class="scan" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="/" class="logo">Rakib<span>@</span>NullX-D:~$</a>
+    <div class="links" id="links">
+      <a href="/home">Home</a>
+      <a href="/about">About</a>
+      <a href="/work">What I do</a>
+      <a href="/achievements">Achievements</a>
+      <a href="/education">Education</a>
+      <a href="/writeups">Writeups</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="nav-r">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">Menu</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" style="padding-top:48px;padding-bottom:64px">
+  <div class="w-breadcrumb">
+    <a href="/">Home</a>
+    <span>/</span>
+    <a href="/writeups">Writeups</a>
+    <span>/</span>
+    <span>HI Cyber Con 2026</span>
+  </div>
+
+  <p class="eyebrow">hi_cyber_con_2026</p>
+  <h1 class="sec-title" style="margin-bottom:14px">HI Cyber Con 2026 International CTF Writeups (CyberCon 2026)</h1>
+  <p class="sec-sub" style="margin-bottom:28px;max-width:780px">Complete technical writeups and production exploit scripts from <strong>HI Cyber Con 2026 International CTF</strong> (often searched as <strong>CyberCon CTF 2026</strong>), where Team NullX finished <strong>2nd in Bangladesh and 14th globally</strong> out of 1,119 teams. Covers Cryptography, Reverse Engineering, Android Security, Network Forensics, and AI/LLM.</p>
+
+  <div class="w-article" style="margin-bottom:40px;padding:24px 28px">
+    <h2 style="margin-top:0">Solved Challenges Index (10)</h2>
+    <table>
+      <thead><tr><th>Challenge</th><th>Category</th><th>Points / Status</th><th>Captured Flag</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/writeups/chronogrind" style="color:var(--mint)">ChronoGrind</a></td><td>Cryptography</td><td>350 pts</td><td><code>hiCTF{n1c3_w0rk_n0w_t4k3_s0m3_r3$t}</code></td></tr>
+<tr><td><a href="/writeups/last-execution" style="color:var(--mint)">Last Execution</a></td><td>Reverse Engineering</td><td>400 pts</td><td><code>hiCTF{3x3c_9_r3m3mb3rs_4ll_but_th3_l4st_h4lt_l13s}</code></td></tr>
+<tr><td><a href="/writeups/obfuscated-flow" style="color:var(--mint)">Obfuscated Flow</a></td><td>Reverse Engineering</td><td>450 pts</td><td><code>hiCTF{m4th_c0ntr0l_fl0w_3ll1pt1c_dlog_4f7b2c9e}</code></td></tr>
+<tr><td><a href="/writeups/night-batch" style="color:var(--mint)">Night Batch</a></td><td>Reverse Engineering</td><td>450 pts</td><td><code>hiCTF{c0b0l_p4ck3d_d3c1mal_n1ghtly_b4tch!}</code></td></tr>
+<tr><td><a href="/writeups/snapfile" style="color:var(--mint)">Snapfile</a></td><td>Reverse Engineering</td><td>185 pts</td><td><code>hiCTF{r3c0nstruct3d_th3_sn4pf1l3_by73_by_by73}</code></td></tr>
+<tr><td><a href="/writeups/cipher" style="color:var(--mint)">Cipher</a></td><td>Android / Mobile Security</td><td>478 pts</td><td><code>hiCTF{cryptography_should_be_implemnetd_properly}</code></td></tr>
+<tr><td><a href="/writeups/cairn" style="color:var(--mint)">Cairn</a></td><td>Cryptography</td><td>500 pts</td><td><code>hiCTF{w41k_th3_sup3rs1n9u14r_l46yr1ntH}</code></td></tr>
+<tr><td><a href="/writeups/quiet-divide" style="color:var(--mint)">The Quiet Divide</a></td><td>Network &amp; Forensics</td><td>300 pts</td><td><code>hiCTF{c8c46fdbd6e5e4eacabfba53a156ff9ab10567f2}</code></td></tr>
+<tr><td><a href="/writeups/hall-of-mirrors" style="color:var(--mint)">Hall of Mirrors</a></td><td>Cryptography &amp; Stego</td><td>92 pts</td><td><code>hiCTF{h1dd3n_numb3r_l4ttice_le4k}</code></td></tr>
+<tr><td><a href="/writeups/blind-index" style="color:var(--mint)">Blind Index</a></td><td>AI / LLM Security</td><td>400 pts</td><td><code>hiCTF{b02ce0cafd}</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="writeup-grid">
+      <!-- 1. ChronoGrind -->
+      <article class="writeup-card reveal" data-category="crypto">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> HI Cyber Con 2026 · Cryptography</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">350 pts</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/chronogrind">ChronoGrind — RSW96 Time-Lock Puzzle Acceleration</a></h3>
+        <p class="w-desc">Defeated a 9-billion iteration Rivest-Shamir-Wagner sequential squaring time-lock puzzle using OpenSSL Montgomery multiplication (BN_mod_mul_montgomery) with AVX2 hardware acceleration. Derived ChaCha20-Poly1305 key from terminal residue to decrypt flag.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>state.dat (CGD1)</span> <i>→</i> <span>Montgomery Mul</span> <i>→</i> <span>ChaCha20-Poly1305</span> <i>→</i> <span>Key Derivation</span> <i>→</i> <span>Flag</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">RSW96</span>
+            <span class="w-tag">OpenSSL C</span>
+            <span class="w-tag">Montgomery Mul</span>
+            <span class="w-tag">Time-Lock</span>
+            <span class="w-tag">ChaCha20-Poly1305</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/chronogrind" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="chronogrind">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 2. Last Execution -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">400 pts</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/last-execution">Last Execution — EXE-9 64-bit VM Architecture</a></h3>
+        <p class="w-desc">Emulated a custom 64 KiB Harvard architecture virtual machine with 20-trillion instruction execution limit. Discovered a 786,432-iteration state attractor cycle shortcut and bypassed decoy telemetry to derive AES-CBC unsealing key.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>EXE-9 Bytecode</span> <i>→</i> <span>Cycle Period (786,432)</span> <i>→</i> <span>Telemetry Discrepancy</span> <i>→</i> <span>AES-CBC Unseal</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">VM Reversing</span>
+            <span class="w-tag">Harvard Architecture</span>
+            <span class="w-tag">Cycle Shortcut</span>
+            <span class="w-tag">Decoy Telemetry</span>
+            <span class="w-tag">AES-CBC</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/last-execution" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="last-execution">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 3. Obfuscated Flow -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">450 pts</span>
+            <span class="w-diff insane">Insane</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/obfuscated-flow">Obfuscated Flow — Control-Flow Flattening &amp; DLog</a></h3>
+        <p class="w-desc">De-obfuscated a heavily flattened OLLVM x86-64 binary. Solved five independent mathematical sub-problems: Mersenne prime M31 arithmetic, elliptic curve point addition, Baby-Step Giant-Step (BSGS) discrete log, and a modular linear system.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>OLLVM Flattening</span> <i>→</i> <span>Mersenne M31</span> <i>→</i> <span>EC DLog (BSGS)</span> <i>→</i> <span>Modular Linear System</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">OLLVM Flattening</span>
+            <span class="w-tag">Mersenne M31</span>
+            <span class="w-tag">Elliptic Curve</span>
+            <span class="w-tag">BSGS DLog</span>
+            <span class="w-tag">Miller-Rabin</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/obfuscated-flow" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="obfuscated-flow">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 4. Night Batch -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">450 pts</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/night-batch">Night Batch — GnuCOBOL COMP-3 &amp; Z3 SMT</a></h3>
+        <p class="w-desc">Decompiled an x86-64 binary compiled from GnuCOBOL. Reconstructed 18-digit COMP-3 packed decimal field parsing and extracted 22 non-linear modulo-10 equations, solving for the unique account key using Z3 SMT theorem prover.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>GnuCOBOL (cobc)</span> <i>→</i> <span>COMP-3 BCD Parsing</span> <i>→</i> <span>22 Mod-10 Equations</span> <i>→</i> <span>Z3 SMT Solver</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">GnuCOBOL</span>
+            <span class="w-tag">COMP-3 Decimal</span>
+            <span class="w-tag">Z3 SMT</span>
+            <span class="w-tag">Decompilation</span>
+            <span class="w-tag">Modulo Constraints</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/night-batch" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="night-batch">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 5. Snapfile -->
+      <article class="writeup-card reveal" data-category="rev">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#22d3ee"></span> HI Cyber Con 2026 · Reverse Engineering</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">185 pts</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/snapfile">Snapfile — Crystal Binary &amp; Container Format</a></h3>
+        <p class="w-desc">Dissected a stripped Crystal language ELF binary implementing a proprietary .snap container. Reverse-engineered the 64-bit rolling checksum algorithm and synthesized a valid container to recover the encrypted flag payload.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Crystal ELF</span> <i>→</i> <span>Big-Endian Container Layout</span> <i>→</i> <span>64-Bit Rolling Checksum</span> <i>→</i> <span>Keystream XOR</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">Crystal Lang</span>
+            <span class="w-tag">Container Reversal</span>
+            <span class="w-tag">Rolling Checksum</span>
+            <span class="w-tag">Binary Crafting</span>
+            <span class="w-tag">ELF Reversing</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/snapfile" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="snapfile">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 6. Cipher -->
+      <article class="writeup-card reveal" data-category="mobile">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#34d399"></span> HI Cyber Con 2026 · Android / Mobile Security</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">478 pts</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cipher">Cipher — Android APK &amp; 18-Bit PRNG Vault Crack</a></h3>
+        <p class="w-desc">Decompiled an Android APK containing a multi-record AES-GCM encrypted vault. Discovered an architectural flaw in sensor-based entropy limiting the seed to 18 bits (262,144 keys), cracking the PBKDF2 vault passphrase in parallel.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Cipher.apk (JADX)</span> <i>→</i> <span>18-Bit PRNG (262,144)</span> <i>→</i> <span>PBKDF2 (32,768)</span> <i>→</i> <span>AES-GCM Record 47</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">Android Security</span>
+            <span class="w-tag">JADX Decompilation</span>
+            <span class="w-tag">PRNG Flaw</span>
+            <span class="w-tag">PBKDF2-HMAC</span>
+            <span class="w-tag">AES-256-GCM</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cipher" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cipher">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 7. Cairn -->
+      <article class="writeup-card reveal" data-category="crypto">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> HI Cyber Con 2026 · Cryptography</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">500 pts</span>
+            <span class="w-diff insane">Insane</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/cairn">Cairn — Supersingular Isogeny Graph Labyrinth</a></h3>
+        <p class="w-desc">Navigated a 2^20 (1,048,576) step walk through a supersingular isogeny graph over F_{p^2} (256-bit prime p). Used modular polynomials Phi_l(X, Y) for l in {2,3,5,7} and canonical root sorting in SageMath to derive final AES-GCM key.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>F_p^2 Isogeny Graph</span> <i>→</i> <span>Modular Polynomials Phi_l</span> <i>→</i> <span>2^20 Steps SageMath</span> <i>→</i> <span>Checkpoint AES-GCM</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">Post-Quantum</span>
+            <span class="w-tag">Isogeny Graphs</span>
+            <span class="w-tag">Modular Polynomials</span>
+            <span class="w-tag">SageMath</span>
+            <span class="w-tag">Finite Fields</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/cairn" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="cairn">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 8. The Quiet Divide -->
+      <article class="writeup-card reveal" data-category="forensics">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#f472b6"></span> HI Cyber Con 2026 · Network &amp; Forensics</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">300 pts</span>
+            <span class="w-diff medium">Medium</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/quiet-divide">The Quiet Divide — 152MB PCAP Stream Audit</a></h3>
+        <p class="w-desc">Audited a 152MB network capture containing 110k packets of industrial IoT traffic. Resolved decoy anomalies between stream 114 and stream 204, reconstructing verified firmware v7.7.0 and recovering shard signing authority IDX-S9.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>152MB PCAP (110k pkts)</span> <i>→</i> <span>Stream 204 vs 114 Decoy</span> <i>→</i> <span>Firmware v7.7.0</span> <i>→</i> <span>Shard IDX-S9 Key</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">Network Forensics</span>
+            <span class="w-tag">Wireshark</span>
+            <span class="w-tag">Stream Carving</span>
+            <span class="w-tag">Firmware Audit</span>
+            <span class="w-tag">Decoy Analysis</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/quiet-divide" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="quiet-divide">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 9. Hall of Mirrors -->
+      <article class="writeup-card reveal" data-category="crypto">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#ff7a2f"></span> HI Cyber Con 2026 · Cryptography &amp; Stego</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">92 pts</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/hall-of-mirrors">Hall of Mirrors — Spectrogram &amp; ECDSA LLL Attack</a></h3>
+        <p class="w-desc">Recovered an optical OCR key from an ultrasonic audio spectrogram, emulated an MVM1 bytecode image, and exploited a 12-bit leading zero nonce bias in ECDSA secp256k1 signatures via Kannan/Babai CVP LLL lattice reduction.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Audio Spectrogram</span> <i>→</i> <span>SplitMix64 PRNG</span> <i>→</i> <span>MVM1 VM</span> <i>→</i> <span>12-Bit ECDSA LLL Lattice</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">Steganography</span>
+            <span class="w-tag">Spectrogram OCR</span>
+            <span class="w-tag">MVM1 VM</span>
+            <span class="w-tag">ECDSA Nonce Bias</span>
+            <span class="w-tag">LLL Lattice Attack</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/hall-of-mirrors" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="hall-of-mirrors">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+      <!-- 10. Blind Index -->
+      <article class="writeup-card reveal" data-category="ai">
+        <div class="w-top">
+          <div class="w-event"><span class="dot" style="background:#a78bfa"></span> HI Cyber Con 2026 · AI / LLM Security</div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="w-pts">400 pts</span>
+            <span class="w-diff hard">Hard</span>
+          </div>
+        </div>
+        <h3><a href="/writeups/blind-index">Blind Index — Embedding Distance Oracle Inversion</a></h3>
+        <p class="w-desc">Exploited continuous cosine distance leakage from a vector embedding oracle endpoint. Formulated a second-difference estimator cancelling cross-token attention noise under Hamming-1 substitutions to recover target flag tokens.</p>
+        <div class="w-chain" aria-label="Attack chain">
+          <span>Cosine Distance Oracle</span> <i>→</i> <span>Second-Difference Estimator</span> <i>→</i> <span>Hamming-1 Perturbation</span> <i>→</i> <span>Flag Recovery</span>
+        </div>
+        <div class="w-footer">
+          <div class="w-tags">
+            <span class="w-tag">AI Security</span>
+            <span class="w-tag">Vector Embeddings</span>
+            <span class="w-tag">Distance Oracle</span>
+            <span class="w-tag">Second-Difference</span>
+            <span class="w-tag">Black-Box Inversion</span>
+          </div>
+          <div class="w-actions">
+            <a class="w-permalink" href="/writeups/blind-index" title="Open full standalone writeup page">Page ↗</a>
+            <button class="w-btn" type="button" data-writeup="blind-index">
+              Read Solution
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+  </div>
+
+  <nav class="w-article-nav" aria-label="Event hub navigation">
+    <a href="/writeups">← All CTF Writeups</a>
+    <a href="/writeups/cyberdrill-2026">CyberDrill 2026 CTF Writeups →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 MD Rakib Hasan Apon</span>
+    <div class="foot-links">
+      <a href="/.well-known/security.txt">security.txt</a>
+      <span>·</span>
+      <a href="/llms.txt">llms.txt</a>
+      <span>·</span>
+      <a href="/sitemap.xml">sitemap</a>
+      <span>·</span>
+      <span class="mono">Built in Dhaka · stay curious, stay ethical</span>
+    </div>
+  </div>
+</footer>
+
+<div class="w-modal" id="writeupModal" role="dialog" aria-modal="true" aria-label="CTF Writeup Details">
+  <div class="w-modal-box">
+    <div class="w-modal-head">
+      <h3 id="wModalTitle">Writeup Walkthrough</h3>
+      <div class="w-modal-head-actions">
+        <a class="w-permalink" id="wModalPermalink" href="/writeups">Permalink ↗</a>
+        <button class="w-modal-close" id="wModalClose" type="button" aria-label="Close writeup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="w-modal-body" id="wModalBody"></div>
+  </div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script defer src="/app.js?v=20261207d"></script>
+</body>
+</html>

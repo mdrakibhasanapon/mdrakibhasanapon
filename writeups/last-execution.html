@@ -22,32 +22,69 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<link rel="stylesheet" href="/styles.css?v=20261207c">
-<script src="/theme-init.js?v=20261207c"></script>
+<link rel="stylesheet" href="/styles.css?v=20261207d">
+<script src="/theme-init.js?v=20261207d"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Last Execution — EXE-9 64-bit VM Architecture",
-  "description": "Writeup for HI Cyber Con 2026 Last Execution (400 pts): reversing a custom 64 KiB Harvard EXE-9 virtual machine, discovering a 786,432-iteration cycle shortcut, and bypassing decoy telemetry to unseal AES-CBC.",
-  "datePublished": "2026-11-29",
-  "dateModified": "2026-12-07",
-  "author": {
-    "@type": "Person",
-    "name": "MD Rakib Hasan Apon",
-    "url": "https://mdrakibhasanapon.vercel.app/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "MD Rakib Hasan Apon",
-    "url": "https://mdrakibhasanapon.vercel.app/"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://mdrakibhasanapon.vercel.app/writeups/last-execution"
-  },
-  "keywords": "HI Cyber Con 2026, CTF Writeup, Reverse Engineering, VM Reversing, Harvard Architecture, Cycle Shortcut, Decoy Telemetry, AES-CBC",
-  "image": "https://mdrakibhasanapon.vercel.app/apon.jpg"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Last Execution — EXE-9 64-bit VM Architecture",
+      "description": "Writeup for HI Cyber Con 2026 Last Execution (400 pts): reversing a custom 64 KiB Harvard EXE-9 virtual machine, discovering a 786,432-iteration cycle shortcut, and bypassing decoy telemetry to unseal AES-CBC.",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "name": "MD Rakib Hasan Apon",
+        "url": "https://mdrakibhasanapon.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "MD Rakib Hasan Apon",
+        "url": "https://mdrakibhasanapon.vercel.app/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mdrakibhasanapon.vercel.app/writeups/last-execution"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026"
+      },
+      "keywords": "HI Cyber Con 2026, CyberCon 2026 CTF Writeup, CTF Writeup, Reverse Engineering, VM Reversing, Harvard Architecture, Cycle Shortcut, Decoy Telemetry, AES-CBC",
+      "image": "https://mdrakibhasanapon.vercel.app/apon.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mdrakibhasanapon.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writeups",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HI Cyber Con 2026",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups/hi-cyber-con-2026"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Last Execution",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups/last-execution"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -82,6 +119,8 @@
     <a href="/">Home</a>
     <span>/</span>
     <a href="/writeups">Writeups</a>
+    <span>/</span>
+    <a href="/writeups/hi-cyber-con-2026">HI Cyber Con 2026</a>
     <span>/</span>
     <span>Last Execution</span>
   </div>
@@ -163,6 +202,6 @@ print("Flag:", flag.decode())</code></pre>
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
-<script defer src="/app.js?v=20261207c"></script>
+<script defer src="/app.js?v=20261207d"></script>
 </body>
 </html>

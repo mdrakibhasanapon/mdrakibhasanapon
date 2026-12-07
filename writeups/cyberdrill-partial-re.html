@@ -22,32 +22,69 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
-<link rel="stylesheet" href="/styles.css?v=20261207c">
-<script src="/theme-init.js?v=20261207c"></script>
+<link rel="stylesheet" href="/styles.css?v=20261207d">
+<script src="/theme-init.js?v=20261207d"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "TechArticle",
-  "headline": "Word List & HTML Output — Reversed Internals (Partial)",
-  "description": "CyberDrill 2026 partial reverse engineering notes for Certain Words.exe (join_specific_lines / rearrange_words) and Html Output.exe (PBKDF2-HMAC-SHA256 transform_string).",
-  "datePublished": "2026-12-07",
-  "dateModified": "2026-12-07",
-  "author": {
-    "@type": "Person",
-    "name": "MD Rakib Hasan Apon",
-    "url": "https://mdrakibhasanapon.vercel.app/"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "MD Rakib Hasan Apon",
-    "url": "https://mdrakibhasanapon.vercel.app/"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-partial-re"
-  },
-  "keywords": "CyberDrill 2026, CTF Writeup, Reverse Engineering (Research), PE32+ Reversing, PBKDF2-SHA256, XOR Salt, Research Notes, CyberDrill 2026",
-  "image": "https://mdrakibhasanapon.vercel.app/apon.jpg"
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Word List & HTML Output — Reversed Internals (Partial)",
+      "description": "CyberDrill 2026 partial reverse engineering notes for Certain Words.exe (join_specific_lines / rearrange_words) and Html Output.exe (PBKDF2-HMAC-SHA256 transform_string).",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "name": "MD Rakib Hasan Apon",
+        "url": "https://mdrakibhasanapon.vercel.app/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "MD Rakib Hasan Apon",
+        "url": "https://mdrakibhasanapon.vercel.app/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-partial-re"
+      },
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "@id": "https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-2026"
+      },
+      "keywords": "CyberDrill 2026, CyberDrill 2026 CTF Writeup, CTF Writeup, Reverse Engineering (Research), PE32+ Reversing, PBKDF2-SHA256, XOR Salt, Research Notes, CyberDrill 2026",
+      "image": "https://mdrakibhasanapon.vercel.app/apon.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mdrakibhasanapon.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writeups",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CyberDrill 2026",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-2026"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Word List & HTML Output",
+          "item": "https://mdrakibhasanapon.vercel.app/writeups/cyberdrill-partial-re"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -83,6 +120,8 @@
     <span>/</span>
     <a href="/writeups">Writeups</a>
     <span>/</span>
+    <a href="/writeups/cyberdrill-2026">CyberDrill 2026</a>
+    <span>/</span>
     <span>Word List &amp; HTML Output</span>
   </div>
   <article class="w-article">
@@ -109,7 +148,7 @@
   </article>
   <nav class="w-article-nav" aria-label="Writeup pagination">
     <a href="/writeups/cyberdrill-email-security">← Email Security (Stages 1–5)</a>
-    <a href="/writeups">All Writeups →</a>
+    <a href="/writeups/cyberdrill-2026">CyberDrill 2026 Hub →</a>
   </nav>
 </main>
 
@@ -130,6 +169,6 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
-<script defer src="/app.js?v=20261207c"></script>
+<script defer src="/app.js?v=20261207d"></script>
 </body>
 </html>
